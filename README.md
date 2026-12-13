@@ -1,0 +1,18 @@
+# API Serba Guna 95
+
+Web app bergaya Windows 95 untuk mencoba banyak REST API dalam satu tempat. Situs statis (HTML + JS), tanpa server.
+
+## Deploy ke GitHub Pages
+1. Buat repo baru di GitHub, lalu upload semua file di folder ini (termasuk `.github/workflows/pages.yml`).
+2. Buka Settings, lalu Pages, lalu Source: **GitHub Actions**.
+3. Push ke branch `main`. Alamat situs muncul di tab Actions setelah workflow selesai.
+
+## ApiKey
+Diisi lewat tombol Pengaturan di app dan disimpan di localStorage browser masing-masing. Jangan menaruh key di kode, karena repo Pages bersifat publik.
+
+## Menambah endpoint
+- Lewat app: tombol Tambah Endpoint (tersimpan di browser).
+- Permanen: tambahkan baris di `catalog.js` dengan format `[provider, kategori, nama, path, 'param1,param2', deskripsi]`.
+
+## Jika muncul "Gagal terhubung"
+Biasanya server API memblokir akses langsung dari browser (CORS). Isi Proxy CORS di Pengaturan, misalnya Cloudflare Worker milikmu sendiri.

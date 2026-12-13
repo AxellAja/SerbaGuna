@@ -1,0 +1,36 @@
+window.PROVIDERS={
+lol:{name:'Lolhuman',base:'https://api.lolhuman.xyz',auth:'query'},
+gen:{name:'GenCipta',base:'https://gateway.gencipta.com',auth:'bearer'},
+fgsi:{name:'Fgsi',base:'https://fgsi.dpdns.org',auth:'query'},
+nex:{name:'Nexray',base:'https://api.nexray.eu.cc',auth:'none'},
+neo:{name:'Neoxr',base:'https://api.neoxr.eu',auth:'query'},
+ana:{name:'Anabot',base:'https://anabot.my.id',auth:'none'},
+cld:{name:'API Cloud',base:'https://api-cloud.my.id',auth:'none'},
+faa:{name:'API Faa',base:'https://api-faa.my.id',auth:'none'},
+rin:{name:'Xrina (Rin)',base:'https://apiii-xrina.my.id',auth:'none'},
+vel:{name:'Velyn',base:'https://velyn.hto.lol',auth:'query'},
+free:{name:'Request Bebas',base:'',auth:'none'}};
+// [provider, kategori, nama, path, parameter (pisah koma), deskripsi]
+window.ENDPOINTS=[
+['free','Bebas','Request URL bebas','','url','Tempel URL lengkap dari dokumentasi API mana pun. Key ditambahkan otomatis jika domainnya cocok dengan salah satu provider.'],
+['gen','Downloader','TikTok','/api/downloader/tiktok','url','Unduh video TikTok.'],
+['lol','Downloader','APK Downloader','/api/apkdownloader','package','Unduh APK Play Store, contoh: com.whatsapp.'],
+['lol','Image Processing','Affect','/api/creator1/affect','img','Efek Affect. Isi URL gambar.'],
+['lol','Image Creator','Among Us','/api/amongus','text'],
+['lol','Image Creator','ATTP','/api/attp','text','Teks jadi gambar animasi.'],
+['lol','Image Creator','ATTP 2','/api/attp2','text'],
+['lol','Ephoto360','Anonym Hacker','/api/ephoto1/anonymhacker','text'],
+['lol','Ephoto360','AOV Wallpaper','/api/ephoto1/aovwall','text'],
+['lol','Ephoto360','Avatar Dota','/api/ephoto1/avatardota','text'],
+['lol','Ephoto360','Avatar LOL New','/api/ephoto1/avatarlolnew','text'],
+['lol','Photo Oxy','Arcade 8bit','/api/photooxy2/arcade8bit','text1,text2'],
+['lol','TextPro.me','Avenger','/api/textprome2/avenger','text1,text2'],
+['lol','Random Image','Anime Fanart','/api/random/art','','Gambar fanart anime acak.'],
+['lol','Anime Manga','Anime Search','/api/anime','query','Cari anime berdasarkan judul.'],
+['lol','Primbon','Arti Mimpi','/api/primbon/artimimpi','query'],
+['lol','Primbon','Arti Nama','/api/artinama','nama'],
+['lol','Entertainment','Alay','/api/alay','text','Ubah teks jadi 4l4y.'],
+['lol','Entertainment','Asah Otak','/api/tebak/asahotak',''],
+['lol','Entertainment','Akinator Start','/api/akinator/start',''],
+['lol','Islami','Asmaul Husna','/api/asmaulhusna','','Asmaul Husna acak.']
+];
