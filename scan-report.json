@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-14 21:49 UTC",
+ "updated": "2026-12-14 21:53 UTC",
  "providers": {
   "lol": {
-   "pages": 60,
-   "errors": 22,
+   "pages": 81,
+   "errors": 1123,
    "endpoints": 555,
    "contoh": [
     "/api/agedetect",
@@ -13,15 +13,15 @@
     "/api/badboy"
    ],
    "err_contoh": [
-    "https://api.lolhuman.xyz/api/creator1/affect?apikey=beta&amp;img=https://i.postimg.cc/CM34YRFb/photo-2021-02-05-10-13-39.jpg -> HTTPError 404",
-    "https://api.lolhuman.xyz/api/ephoto1/avatardota?apikey=beta&amp;text=LoLHuman -> HTTPError 404",
-    "https://api.lolhuman.xyz/api/alay?apikey=beta&amp;text=LoLHuman -> HTTPError 404"
+    "https://api.lolhuman.xyz/api/ephoto1/avatarlolnew?apikey=beta&text=LoLHuman -> HTTPError 404",
+    "https://api.lolhuman.xyz/api/primbon/artimimpi?apikey=beta&query=mobil -> HTTPError 404",
+    "https://api.lolhuman.xyz/api/ephoto1/aovwall?apikey=beta&text=LoLHuman -> HTTPError 404"
    ]
   },
   "gen": {
-   "pages": 60,
-   "errors": 2,
-   "endpoints": 755,
+   "pages": 150,
+   "errors": 6,
+   "endpoints": 762,
    "contoh": [
     "/api/ai/acloud",
     "/api/ai/ai-detector",
@@ -30,8 +30,9 @@
     "/api/ai/aibaby"
    ],
    "err_contoh": [
-    "https://api.gencipta.com/_next/static/chunks/${t} -> HTTPError 404",
-    "https://api.gencipta.com/_next/static/chunks/${e} -> HTTPError 404"
+    "https://api.gencipta.com/_next/static/chunks/${a} -> HTTPError 404",
+    "https://api.gencipta.com/cdn-cgi/l/email-protection -> HTTPError 404",
+    "https://api.gencipta.com/id/status -> HTTPError 404"
    ]
   },
   "fgsi": {
@@ -52,19 +53,21 @@
    "err_contoh": [
     "https://api.nexray.eu.cc/introduction -> HTTPError 404"
    ],
+   "sample": [
+    "https://api.nexray.eu.cc/category/downloader",
+    "            \n                        \n                            \n                            \n                            \n                                \n                                \n                                <div class=\"bg-[#212121] border border-[#2E2E2E] api-item overflow-hidden rounded-xl\" data-method=\"get\" data-path=\"/downloader/tiktok\" data-alias=\"TikTok\">\n                                    <button onclick=\"toggleEndpoint(31)\" class=\"w-full text-left\">\n                                        <div class=\"px-4 py-3.5 flex items-center justify-between gap-3 bg-[#212121]\">\n                                            <div class=\"flex items-center min-w-0 flex-1 gap-3\">\n      "
+   ],
    "dipakai": "data lama (0)"
   },
   "neo": {
    "pages": 31,
    "errors": 1,
-   "endpoints": 2,
-   "contoh": [
-    "/statistic",
-    "/tos"
-   ],
+   "endpoints": 0,
+   "contoh": [],
    "err_contoh": [
     "https://api.neoxr.eu/cdn-cgi/l/email-protection -> HTTPError 404"
-   ]
+   ],
+   "dipakai": "data lama (2)"
   },
   "ana": {
    "pages": 11,
@@ -110,13 +113,17 @@
    "dipakai": "data lama (0)"
   },
   "vel": {
-   "pages": 60,
+   "pages": 150,
    "errors": 0,
    "endpoints": 1,
    "contoh": [
     "/api/ai/fish-audio"
    ],
-   "err_contoh": []
+   "err_contoh": [],
+   "sample": [
+    "https://velyn.hto.lol/dashboard/apis",
+    "konUp94uPwMR6SBLfEmor_rLJMMZrgn4ONCwpj7oyo\\\",\\n      \\\"type\\\": \\\"MP3\\\"\\n    }\\n  ]\\n}\"])</script><script>self.__next_f.push([1,\"c:Tf87,\"])</script><script>self.__next_f.push([1,\"{\\n  \\\"id\\\": 7503911686714183000,\\n  \\\"title\\\": \\\"kane gini di gabungin coi😋 collab w @fordan_ganzz915  #pequcpreset #fyp #presetalightmotion \\\",\\n  \\\"url\\\": \\\"https://www.tiktok.com/@pequc_presetz/video/7503911686714182918?_t=ZS-8wJznC7wfZN\\u0026_r=1\\\",\\n  \\\"created_at\\\": \\\"13 Mei 2025, 19:49\\\",\\n  \\\"stats\\\": {\\n    \\\"likeCount\\\": 6502,\\n    \\\"commentCount\\\": 95,\\n    \\\"shareCount\\\": 327,\\n    \\\"playCount\\\": \\\"64.6 K\\\",\\n    \\\"saveCount\\\": 1956\\n  },\\n  \\\"video\\\": {\\n    \\\"noWatermark\\\": \\\"https://v16m-default.tikto"
+   ]
   }
  }
 }
