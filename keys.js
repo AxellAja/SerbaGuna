@@ -1,2 +1,2 @@
-// apiKey bawaan. Bisa ditimpa lewat Pengaturan di app (disimpan di browser).
-window.DEFAULT_KEYS={neo:'6UreRM',vel:'velyn-k-0t2pwqprcf',lol:'15e399233ea8c8494ee4053b',gen:'gencipta_live_nWGa1EdxvHuQEX8W2YFeZy-3pbdPGRsh',fgsi:'fgsiapi-69d9bf4-6d'};
+// apiKey bawaan. Beberapa key cadangan dipisah tanda |. Bisa ditimpa lewat Pengaturan di app.
+window.DEFAULT_KEYS={neo:'6UreRM|nbpuHC|nRv7Wu|E0WRPs|qluSVo|VBCQR2|RWReBP|lLVMLx',vel:'velyn-k-0t2pwqprcf',lol:'15e399233ea8c8494ee4053b|fc26d3eb99083865e87c37fb|d1bd4ca6690d9727bd1ec511|687bd0c6daaf194a2e15984f|6204eab8e4075667d3e6e9d9',gen:'gencipta_live_nWGa1EdxvHuQEX8W2YFeZy-3pbdPGRsh',fgsi:'fgsiapi-69d9bf4-6d'};

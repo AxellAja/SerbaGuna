@@ -19,4 +19,6 @@ Biasanya server API memblokir akses langsung dari browser (CORS). Isi Proxy CORS
 
 ## Catatan
 - `keys.js` berisi apiKey bawaan. Repo ini publik, jadi siapa pun bisa membacanya.
-- `logo.png` dipakai sebagai ikon, `qris.jpg` untuk donasi, `scare.jpg` untuk easter egg (tombol `?` di taskbar).
+- `logo.png` dipakai sebagai ikon dan `qris.jpg` untuk donasi.
+- Beberapa apiKey cadangan per provider ditulis dipisah tanda `|`. Otomatis berpindah saat kena limit.
+- `scripts/scan.py` memindai dokumentasi API setiap hari (GitHub Actions) dan menulis `catalog.generated.js` serta `scan-report.json`.

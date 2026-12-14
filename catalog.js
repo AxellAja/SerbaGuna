@@ -50,5 +50,5 @@ window.ENDPOINTS=[
 ['cld','Downloader','MediaFire','/downloader/mediafire','url'],
 ['cld','Maker','Auvalys Poster','/maker/auvalys-poster','songs,imageUrl','Pisahkan lagu dengan tanda |, contoh: lagu 1|lagu 2. imageUrl diisi URL gambar.'],
 ['cld','Maker','Auralys V2','/maker/auralys-v2','imageUrl,spotify1,spotify2?,spotify3?,spotify4?,version:orbit,ratio:9:16','Spotify 2 sampai 4 opsional.'],
-['cld','Maker','Audio Sticker','/maker/audio-sticker','url,start:0,duration=1|2|3|4|5*|6|7|8|9|10|11|12,pack:Create by,author:Xero,format=json*|sticker|audio','Durasi 1 sampai 12 detik. Format: json, sticker, atau audio.']
+['cld','Maker','Audio Sticker','/maker/audio-sticker','url@,start:0,duration=1|2|3|4|5*|6|7|8|9|10|11|12,pack:Create by,author:Xero,format=json*|sticker|audio','Durasi 1 sampai 12 detik. Format: json, sticker, atau audio.']
 ];

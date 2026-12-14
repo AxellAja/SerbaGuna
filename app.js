@@ -3,9 +3,10 @@ esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'
 LS=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
 SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
 P=window.PROVIDERS;
-let keys=Object.assign({},window.DEFAULT_KEYS,LS('keys')||{}),auth=LS('auth')||{},proxy=LS('proxy')||'',custom=LS('custom')||[],cur=null;
-const pq=s=>{const o={},v={},z={},q=[];(s?s.split(','):[]).forEach(x=>{const m=x.match(/^([^=:]+)([=:])(.*)$/);let n=m?m[1]:x;const op=n.endsWith('?');if(op)n=n.slice(0,-1);if(m&&m[2]==='=')o[n]=m[3].split('|');else if(m)v[n]=m[3];if(op)z[n]=1;q.push(n)});return{q,o,v,z}};
-const all=()=>window.ENDPOINTS.map(a=>({p:a[0],c:a[1],n:a[2],path:a[3],...pq(a[4]),d:a[5]||''})).concat(custom);
+if(LS('kv')!==2){SV('keys',{});SV('kv',2)}
+let uk=LS('keys')||{},keys=Object.assign({},window.DEFAULT_KEYS,uk),auth=LS('auth')||{},proxy=LS('proxy')||'',custom=LS('custom')||[],cur=null;
+const pq=s=>{const o={},v={},z={},f={},q=[];(s?s.split(','):[]).forEach(x=>{const m=x.match(/^([^=:]+)([=:])(.*)$/);let n=m?m[1]:x;const op=n.endsWith('?');if(op)n=n.slice(0,-1);const fl=n.endsWith('@');if(fl)n=n.slice(0,-1);if(m&&m[2]==='=')o[n]=m[3].split('|');else if(m)v[n]=m[3];if(op)z[n]=1;if(fl)f[n]=1;q.push(n)});return{q,o,v,z,f}};
+const all=()=>window.ENDPOINTS.concat(window.GENERATED||[]).map(a=>({p:a[0],c:a[1],n:a[2],path:a[3],...pq(a[4]),d:a[5]||''})).concat(custom);
 const mode=id=>auth[id]||(P[id]||{}).auth||'none';
 const media=(u,t)=>{t=t||u;return /image\/|\.(png|jpe?g|gif|webp)(\?|$)/i.test(t)?`<img src="${esc(u)}" alt="hasil">`:/video\/|\.(mp4|webm)(\?|$)/i.test(t)?`<video src="${esc(u)}" controls></video>`:/audio\/|\.(mp3|m4a|ogg|wav)(\?|$)/i.test(t)?`<audio src="${esc(u)}" controls></audio>`:''};
 
@@ -47,7 +48,7 @@ function renderList(){
 function show(i){
  cur=all()[i];const e=cur,pr=P[e.p];
  $('#det').innerHTML=`<h3>${esc(e.n)}</h3><p class="m">${esc(pr.name)} › ${esc(e.c)}<br><code>${esc(e.path||'URL lengkap')}</code></p>${e.d?`<p>${esc(e.d)}</p>`:''}`
-  +e.q.map(q=>{const op=(e.o||{})[q];return `<label>${esc(q)}${(e.z||{})[q]?' (opsional)':''}${op?`<select data-q="${esc(q)}">${op.map(x=>`<option${x.endsWith('*')?' selected':''}>${esc(x.replace('*',''))}</option>`).join('')}</select>`:`<input data-q="${esc(q)}" placeholder="${esc(q)}" value="${esc((e.v||{})[q]||'')}" autocomplete="off">`}</label>`}).join('')
+  +e.q.map(q=>{const op=(e.o||{})[q];return `<label>${q==='__q'?'parameter tambahan':esc(q)}${(e.z||{})[q]?' (opsional)':''}${op?`<select data-q="${esc(q)}">${op.map(x=>`<option${x.endsWith('*')?' selected':''}>${esc(x.replace('*',''))}</option>`).join('')}</select>`:`<input data-q="${esc(q)}" placeholder="${esc(q)}" value="${esc((e.v||{})[q]||'')}" autocomplete="off">${isF(q,e)?`<input type="file" data-f="${esc(q)}" accept="image/*,video/*,audio/*">`:''}`}</label>`}).join('')
   +'<p><button id="go">▶ Jalankan</button></p><div id="out"></div>';
  $('#go').onclick=run;
  document.querySelectorAll('[data-q]').forEach(x=>x.onkeydown=ev=>{if(ev.key==='Enter')run()});
@@ -85,34 +86,71 @@ function card(c){
  rows=c.info.filter(i=>i!==ti).map(i=>`<tr><td class="m">${esc(i[0])}</td><td>${esc(i[1].slice(0,140))}</td></tr>`).join(''),
  po=(c.media.find(m=>m.t==='img')||{}).u,
  pv=c.media.map(m=>m.t==='img'?`<img src="${esc(m.u)}" loading="lazy" alt="preview"${ERR}>`:m.t==='vid'?`<video src="${esc(m.u)}" controls playsinline preload="metadata"${po?` poster="${esc(po)}"`:''}${ERR}></video>`:m.t==='aud'?`<audio src="${esc(m.u)}" controls preload="none"${ERR}></audio>`:'').join(''),
- bt=c.media.map(m=>`<a class="btn" href="${esc(m.u)}" target="_blank" rel="noopener" download="${esc(m.n||'')}">⬇ ${LBL[m.t]}${m.k?' · '+esc(m.k):''}</a>`).join('');
+ bt=c.media.map(m=>`<a class="btn" href="${esc(m.u)}" data-dl="${esc(m.u)}" data-n="${esc(m.n||'')}" target="_blank" rel="noopener" download="${esc(m.n||'')}">⬇ ${LBL[m.t]}${m.k?' · '+esc(m.k):''}</a>`).join('');
  return `<fieldset>${ti?`<legend>${esc(ti[1].slice(0,60))}</legend>`:''}${pv}${rows?`<table>${rows}</table>`:''}<div class="bts">${bt}</div></fieldset>`;
 }
 const stat=r=>r.ok?`<p class="m">✔ Berhasil (${r.status})</p>`:`<p class="er">✖ Gagal (HTTP ${r.status})</p>`;
+const FP=/^(img|image|imageurl|photo|foto|gambar|avatar|pp|file)$/i,isF=(q,e)=>(e.f&&e.f[q])||FP.test(q);
+const kl=id=>String(keys[id]||'').split('|').map(s=>s.trim()).filter(Boolean),kix={};
+const limited=(r,j)=>[429,402,401,403].includes(r.status)||!!(j&&typeof j==='object'&&(j.status===false||j.success===false)&&/limit|quota|kuota|exceed|habis|expired|api ?key|unauthori[sz]ed|forbidden|credit|saldo/i.test(JSON.stringify(j).slice(0,600)));
+const firstUrl=o=>{let r=null;const w=v=>{if(r)return;if(typeof v==='string'){if(/^https?:\/\/\S+$/i.test(v))r=v}else if(v&&typeof v==='object')for(const x in v)w(v[x])};w(o);return r};
+async function up(file){
+ const jobs=[];
+ if(/^image\//.test(file.type))jobs.push(['gen',async k=>{const fd=new FormData();fd.append('image',file);return(await fetch('https://gateway.gencipta.com/v1/drive/images',{method:'POST',headers:{Accept:'application/json',Authorization:'Bearer '+k},body:fd})).json()}]);
+ jobs.push(['lol',async k=>{const fd=new FormData();fd.append('file',file);return(await fetch('https://api.lolhuman.xyz/api/filetourl?apikey='+encodeURIComponent(k),{method:'POST',body:fd})).json()}]);
+ for(const[id,fn]of jobs)for(const k of kl(id)){try{const u=firstUrl(await fn(k));if(u)return u}catch(_){}}
+ throw new Error('upload');
+}
+document.addEventListener('click',async ev=>{
+ const a=ev.target.closest&&ev.target.closest('a[data-dl]');if(!a)return;
+ ev.preventDefault();const u=a.dataset.dl,t0=a.textContent;a.textContent='⏳ Mengunduh…';
+ const get=async x=>{const r=await fetch(x,{referrerPolicy:'no-referrer'});if(!r.ok||+(r.headers.get('content-length')||0)>3e8)throw 0;return r.blob()};
+ try{
+  let b;try{b=await get(u)}catch(_){if(!proxy)throw 0;b=await get(proxy+encodeURIComponent(u))}
+  const l=document.createElement('a'),ext=(b.type.split('/')[1]||'bin').split(/[;+]/)[0],nm=a.dataset.n||((u.split(/[?#]/)[0].split('/').pop()||'').replace(/[^\w.\-]/g,'_')||'unduhan');
+  l.href=URL.createObjectURL(b);l.download=/\.\w{2,5}$/.test(nm)?nm:nm+'.'+ext;document.body.append(l);l.click();l.remove();
+  a.textContent='✔ Selesai';
+ }catch(_){a.textContent='↗ Ketuk lagi untuk membuka';delete a.dataset.dl}
+ setTimeout(()=>{a.textContent=t0},3500);
+});
 async function run(){
- const e=cur,out=$('#out'),v={},h={};
+ const e=cur,out=$('#out'),v={};
  document.querySelectorAll('[data-q]').forEach(x=>v[x.dataset.q]=x.value.trim());
+ for(const f of document.querySelectorAll('[data-f]')){
+  const file=f.files&&f.files[0];if(!file)continue;
+  out.innerHTML='<p>⏳ Mengunggah file…</p>';
+  try{const u=await up(file);v[f.dataset.f]=u;const t=document.querySelector(`[data-q="${f.dataset.f}"]`);if(t)t.value=u;f.value=''}
+  catch(_){out.innerHTML='<p class="er">Upload gagal. Server mungkin memblokir upload dari browser (CORS) atau semua key kena limit. Tempel URL file langsung sebagai gantinya.</p>';return}
+ }
  let U;
  try{U=new URL(e.p==='free'?v.url:P[e.p].base+e.path)}catch(_){out.innerHTML='<p class="er">URL tidak valid. Periksa kolom yang diisi.</p>';return}
- if(e.p!=='free')e.q.forEach(q=>{if(v[q])U.searchParams.set(q,v[q])});
- const id=e.p==='free'?Object.keys(P).find(k=>P[k].base&&U.href.startsWith(P[k].base)):e.p,m=id?mode(id):'none';
- if(m!=='none'&&!keys[id]){
-  out.innerHTML=`<p class="er">${esc(P[id].name)} butuh apiKey. Isi dulu di Pengaturan.</p><button id="gs">⚙ Buka Pengaturan</button>`;
-  $('#gs').onclick=settings;return;
- }
- if(m==='query'&&!U.searchParams.has('apikey'))U.searchParams.set('apikey',keys[id]);
- if(m==='bearer')h.Authorization='Bearer '+keys[id];
+ if(e.p!=='free')e.q.forEach(q=>{if(q!=='__q'&&v[q])U.searchParams.set(q,v[q])});
+ if(v.__q)new URLSearchParams(v.__q.replace(/^\?/,'')).forEach((a,b)=>U.searchParams.set(b,a));
+ const id=e.p==='free'?Object.keys(P).find(k=>P[k].base&&U.href.startsWith(P[k].base)):e.p,m=id?mode(id):'none',own=U.searchParams.has('apikey'),
+ ks=m==='none'||own?[null]:kl(id);
+ if(!ks.length){out.innerHTML=`<p class="er">${esc(P[id].name)} butuh apiKey. Isi dulu di Pengaturan.</p><button id="gs">⚙ Buka Pengaturan</button>`;$('#gs').onclick=settings;return}
  out.innerHTML='<p>⏳ Memuat…</p>';
+ const s0=kix[id]||0;let res,used=0;
  try{
-  const r=await fetch(proxy?proxy+encodeURIComponent(U.href):U.href,{headers:h}),t=r.headers.get('content-type')||'';
-  if(/^(image|audio|video)\//.test(t)){
-   const ty=t.startsWith('image')?'img':t.startsWith('audio')?'aud':'vid';
-   out.innerHTML=stat(r)+card({info:[],media:[{u:URL.createObjectURL(await r.blob()),k:'',t:ty,n:'hasil.'+(t.split('/')[1]||'bin').split(/[;+]/)[0]}]});return;
+  for(;used<ks.length;used++){
+   const k=ks[(s0+used)%ks.length],V=new URL(U.href),h={};
+   if(k){if(m==='query')V.searchParams.set('apikey',k);if(m==='bearer')h.Authorization='Bearer '+k}
+   const r=await fetch(proxy?proxy+encodeURIComponent(V.href):V.href,{headers:h}),t=r.headers.get('content-type')||'';
+   res={r,t};
+   if(/^(image|audio|video)\//.test(t)){res.b=await r.blob();res.lim=[429,402,401,403].includes(r.status)}
+   else{res.x=await r.text();try{res.j=JSON.parse(res.x)}catch(_){}res.lim=limited(r,res.j)}
+   if(!res.lim||!k)break;
   }
-  const x=await r.text();let j=null;try{j=JSON.parse(x)}catch(_){}
-  if(!j||typeof j!=='object'){out.innerHTML=stat(r)+`<pre>${esc(x.slice(0,5000))}</pre>`;return}
+  if(used>=ks.length)used=ks.length-1;
+  if(ks[0])kix[id]=(s0+used)%ks.length;
+  const{r,t,b,x,j}=res,note=(used>0?`<p class="m">🔁 Key dialihkan ke cadangan #${(s0+used)%ks.length+1}</p>`:'')+(res.lim&&ks[0]?'<p class="er">Semua key kena limit atau ditolak.</p>':'');
+  if(b){
+   const ty=t.startsWith('image')?'img':t.startsWith('audio')?'aud':'vid';
+   out.innerHTML=note+stat(r)+card({info:[],media:[{u:URL.createObjectURL(b),k:'',t:ty,n:'hasil.'+(t.split('/')[1]||'bin').split(/[;+]/)[0]}]});return;
+  }
+  if(!j||typeof j!=='object'){out.innerHTML=note+stat(r)+`<pre>${esc(x.slice(0,5000))}</pre>`;return}
   const cs=cards(j),msg=j.message||j.msg||j.error,bad=!r.ok||j.status===false||j.success===false;
-  out.innerHTML=(bad?`<p class="er">✖ Gagal${r.ok?'':' (HTTP '+r.status+')'}${typeof msg==='string'?': '+esc(msg.slice(0,200)):''}</p>`:`<p class="m">✔ Berhasil (${r.status})</p>`)
+  out.innerHTML=note+(bad?`<p class="er">✖ Gagal${r.ok?'':' (HTTP '+r.status+')'}${typeof msg==='string'?': '+esc(msg.slice(0,200)):''}</p>`:`<p class="m">✔ Berhasil (${r.status})</p>`)
    +cs.map(c=>card(c)).join('')
    +`<details ${cs.length?'':'open'}><summary>Lihat data mentah</summary><pre>${esc(JSON.stringify(j,null,2).slice(0,20000))}</pre></details>`;
  }catch(_){
@@ -126,12 +164,12 @@ function settings(){
   `<fieldset><legend>Warna Tema</legend><div>${TH.map((t,i)=>`<button type="button" class="sw" data-th="${i}"><i style="background:${t[1]}"></i><i style="background:${t[2]}"></i>${t[0]}</button>`).join('')}</div><label>Warna latar<input type="color" id="c1" value="${th.d}"></label><label>Warna judul jendela<input type="color" id="c2" value="${th.a}"></label></fieldset>`
   +Object.keys(P).filter(k=>k!=='free').map(k=>`<fieldset><legend>${esc(P[k].name)}</legend><input type="password" data-k="${k}" placeholder="apiKey" value="${esc(keys[k]||'')}" autocomplete="off"><select data-a="${k}">${ops.map(o=>`<option value="${o[0]}" ${mode(k)===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></fieldset>`).join('')
   +`<fieldset><legend>Proxy CORS (opsional)</legend><input id="px" value="${esc(proxy)}" placeholder="https://proxy-kamu.workers.dev/?url="></fieldset>`
-  +`<fieldset><legend>Kontak Developer</legend>${CT.map(c=>`<a class="btn" href="${c[1]}"${c[1].startsWith('mailto')?'':' target="_blank" rel="noopener"'}>${c[0]}</a>`).join('')}</fieldset><p class="m">Key hanya disimpan di browser ini.</p>`,
+  +`<fieldset><legend>Kontak Developer</legend>${CT.map(c=>`<a class="btn" href="${c[1]}"${c[1].startsWith('mailto')?'':' target="_blank" rel="noopener"'}>${c[0]}</a>`).join('')}</fieldset><p class="m">Beberapa key cadangan: pisahkan dengan tanda |. Otomatis pindah ke key berikutnya jika kena limit. Perubahan hanya disimpan di browser ini.</p>`,
   d=>{
-   d.querySelectorAll('[data-k]').forEach(i=>{keys[i.dataset.k]=i.value.trim()});
+   d.querySelectorAll('[data-k]').forEach(i=>{const k=i.dataset.k,val=i.value.trim();if(val===(window.DEFAULT_KEYS||{})[k])delete uk[k];else uk[k]=val});
    d.querySelectorAll('[data-a]').forEach(i=>{auth[i.dataset.a]=i.value});
    proxy=d.querySelector('#px').value.trim();
-   SV('keys',keys);SV('auth',auth);SV('proxy',proxy);
+   keys=Object.assign({},window.DEFAULT_KEYS,uk);SV('keys',uk);SV('auth',auth);SV('proxy',proxy);
   });
  d.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{const t=TH[b.dataset.th];applyTheme(t[1],t[2],t[3],true);d.querySelector('#c1').value=t[1];d.querySelector('#c2').value=t[2]});
  d.querySelector('#c1').oninput=e=>applyTheme(e.target.value,th.a,th.b,true);
