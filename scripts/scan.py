@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Memindai dokumentasi API dan membuat catalog.generated.js (best-effort)."""
-import re, json, time, urllib.request, urllib.parse
+import re, json, time, html, urllib.request, urllib.parse
 
 UA = 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36'
-MAXP, MAXT = 60, 20 * 60
+MAXP, MAXT = 150, 20 * 60
 P = {
  'lol': (['api.lolhuman.xyz'], ['https://api.lolhuman.xyz/feature/all']),
  'gen': (['gateway.gencipta.com'], ['https://api.gencipta.com/id/docs']),
@@ -16,7 +16,7 @@ P = {
  'rin': (['apiii-xrina.my.id'], ['https://apiii-xrina.my.id/docs']),
  'vel': (['velyn.hto.lol'], ['https://velyn.hto.lol/dashboard/apis']),
 }
-BAD = re.compile(r'\.(js|css|png|jpe?g|gif|svg|ico|woff2?|ttf|map|webp|json|txt|xml|html?|mp4|mp3)$|^/(_next|static|assets|docs|category|feature|login|logout|register|signup|dashboard|pricing|payment|topup|profile|admin|auth|about|contact|terms|privacy|favicon)(/|$)|/(auth|login|register|admin|users?|payment|profile|session|token|me)(/|$)', re.I)
+BAD = re.compile(r'\.(js|css|png|jpe?g|gif|svg|ico|woff2?|ttf|map|webp|json|txt|xml|html?|mp4|mp3)$|^/(_next|static|assets|docs|category|feature|statistic|tos|stats|status|faq|changelog|donate|premium|plans?|login|logout|register|signup|dashboard|pricing|payment|topup|profile|admin|auth|about|contact|terms|privacy|favicon)(/|$)|/(auth|login|register|admin|users?|payment|profile|session|token|me)(/|$)', re.I)
 SKIPQ = {'apikey', 'key', 'api_key', 'token'}
 
 
@@ -61,7 +61,7 @@ def extract(txt, hosts):
 def links(txt, base, hosts):
     out = set()
     for m in re.finditer(r"""(?:href|src)=["']([^"'#\s]+)""", txt):
-        u = urllib.parse.urljoin(base, m.group(1))
+        u = urllib.parse.urljoin(base, html.unescape(m.group(1)))
         pu = urllib.parse.urlparse(u)
         if pu.netloc in hosts and not re.search(r'\.(png|jpe?g|gif|svg|ico|css|woff2?|ttf|webp|mp4|mp3|zip|apk)$', pu.path, re.I):
             out.add(u)
@@ -99,7 +99,7 @@ def main():
     gen, rep = [], {'updated': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'providers': {}}
     for pid, (hosts, starts) in P.items():
         ch = set(hosts) | {urllib.parse.urlparse(s).netloc for s in starts}
-        seen, queue, found, errs, pages = set(), list(starts), {}, [], 0
+        seen, queue, found, errs, pages, smp = set(), list(starts), {}, [], 0, None
         while queue and pages < MAXP and time.time() - t0 < MAXT:
             u = queue.pop(0)
             if u in seen:
@@ -111,11 +111,16 @@ def main():
                 errs.append(u + ' -> ' + err)
                 continue
             pages += 1
+            if smp is None and re.search(r'ytmp3|tiktok', txt, re.I):
+                i = re.search(r'ytmp3|tiktok', txt, re.I).start()
+                smp = [u, txt[max(0, i - 350): i + 350]]
             for p, ps in extract(txt, hosts).items():
                 found.setdefault(p, set()).update(ps)
             queue += [l for l in links(txt, u, ch) if l not in seen]
         ents = [e for p, ps in sorted(found.items()) if (pid, p) not in manual for e in [entry(pid, p, ps)] if e][:1500]
         r = {'pages': pages, 'errors': len(errs), 'endpoints': len(ents), 'contoh': [e[3] for e in ents[:5]], 'err_contoh': errs[:3]}
+        if len(ents) < 5 and smp:
+            r['sample'] = smp
         if ents:
             gen += ents
         else:
