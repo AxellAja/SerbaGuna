@@ -1,0 +1,122 @@
+{
+ "updated": "2026-12-14 21:49 UTC",
+ "providers": {
+  "lol": {
+   "pages": 60,
+   "errors": 22,
+   "endpoints": 555,
+   "contoh": [
+    "/api/agedetect",
+    "/api/akinator/answer",
+    "/api/akinator/back",
+    "/api/akinator/end",
+    "/api/badboy"
+   ],
+   "err_contoh": [
+    "https://api.lolhuman.xyz/api/creator1/affect?apikey=beta&amp;img=https://i.postimg.cc/CM34YRFb/photo-2021-02-05-10-13-39.jpg -> HTTPError 404",
+    "https://api.lolhuman.xyz/api/ephoto1/avatardota?apikey=beta&amp;text=LoLHuman -> HTTPError 404",
+    "https://api.lolhuman.xyz/api/alay?apikey=beta&amp;text=LoLHuman -> HTTPError 404"
+   ]
+  },
+  "gen": {
+   "pages": 60,
+   "errors": 2,
+   "endpoints": 755,
+   "contoh": [
+    "/api/ai/acloud",
+    "/api/ai/ai-detector",
+    "/api/ai/ai-hat",
+    "/api/ai/ai4chat",
+    "/api/ai/aibaby"
+   ],
+   "err_contoh": [
+    "https://api.gencipta.com/_next/static/chunks/${t} -> HTTPError 404",
+    "https://api.gencipta.com/_next/static/chunks/${e} -> HTTPError 404"
+   ]
+  },
+  "fgsi": {
+   "pages": 0,
+   "errors": 1,
+   "endpoints": 0,
+   "contoh": [],
+   "err_contoh": [
+    "https://fgsi.dpdns.org/feature/all -> HTTPError 403"
+   ],
+   "dipakai": "data lama (0)"
+  },
+  "nex": {
+   "pages": 23,
+   "errors": 1,
+   "endpoints": 0,
+   "contoh": [],
+   "err_contoh": [
+    "https://api.nexray.eu.cc/introduction -> HTTPError 404"
+   ],
+   "dipakai": "data lama (0)"
+  },
+  "neo": {
+   "pages": 31,
+   "errors": 1,
+   "endpoints": 2,
+   "contoh": [
+    "/statistic",
+    "/tos"
+   ],
+   "err_contoh": [
+    "https://api.neoxr.eu/cdn-cgi/l/email-protection -> HTTPError 404"
+   ]
+  },
+  "ana": {
+   "pages": 11,
+   "errors": 0,
+   "endpoints": 390,
+   "contoh": [
+    "/api/ai/affirmation",
+    "/api/ai/andisearch",
+    "/api/ai/auraTalk",
+    "/api/ai/ayesoul",
+    "/api/ai/baoyueai"
+   ],
+   "err_contoh": []
+  },
+  "cld": {
+   "pages": 0,
+   "errors": 1,
+   "endpoints": 0,
+   "contoh": [],
+   "err_contoh": [
+    "https://api-cloud.my.id/ -> HTTPError 403"
+   ],
+   "dipakai": "data lama (0)"
+  },
+  "faa": {
+   "pages": 0,
+   "errors": 1,
+   "endpoints": 0,
+   "contoh": [],
+   "err_contoh": [
+    "https://api-faa.my.id/ -> HTTPError 403"
+   ],
+   "dipakai": "data lama (0)"
+  },
+  "rin": {
+   "pages": 0,
+   "errors": 1,
+   "endpoints": 0,
+   "contoh": [],
+   "err_contoh": [
+    "https://apiii-xrina.my.id/docs -> HTTPError 403"
+   ],
+   "dipakai": "data lama (0)"
+  },
+  "vel": {
+   "pages": 60,
+   "errors": 0,
+   "endpoints": 1,
+   "contoh": [
+    "/api/ai/fish-audio"
+   ],
+   "err_contoh": []
+  }
+ }
+}
