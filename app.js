@@ -3,7 +3,7 @@ esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'
 LS=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
 SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
 P=window.PROVIDERS;
-let keys=LS('keys')||{},auth=LS('auth')||{},proxy=LS('proxy')||'',custom=LS('custom')||[],cur=null;
+let keys=Object.assign({},window.DEFAULT_KEYS,LS('keys')||{}),auth=LS('auth')||{},proxy=LS('proxy')||'',custom=LS('custom')||[],cur=null;
 const all=()=>window.ENDPOINTS.map(a=>({p:a[0],c:a[1],n:a[2],path:a[3],q:a[4]?a[4].split(','):[],d:a[5]||''})).concat(custom);
 const mode=id=>auth[id]||(P[id]||{}).auth||'none';
 const media=(u,t)=>{t=t||u;return /image\/|\.(png|jpe?g|gif|webp)(\?|$)/i.test(t)?`<img src="${esc(u)}" alt="hasil">`:/video\/|\.(mp4|webm)(\?|$)/i.test(t)?`<video src="${esc(u)}" controls></video>`:/audio\/|\.(mp3|m4a|ogg|wav)(\?|$)/i.test(t)?`<audio src="${esc(u)}" controls></audio>`:''};
@@ -104,3 +104,31 @@ $('#bs').onclick=settings;$('#ba').onclick=addEp;$('#st').onclick=about;$('#s').
 $('#list').onclick=e=>{const t=e.target.closest('.it');if(t)show(+t.dataset.i)};
 const tick=()=>{$('#clk').textContent=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})};
 tick();setInterval(tick,3e4);renderList();
+
+function donate(){dlg('☕ Donasi','<p>Suka aplikasinya? Traktir lewat QRIS ya 🙏</p><a href="qris.jpg" target="_blank" rel="noopener"><img src="qris.jpg" alt="QRIS donasi" style="width:100%"></a><p class="m">Ketuk gambar untuk memperbesar atau menyimpannya. Bisa discan pakai e-wallet atau mobile banking apa pun.</p>',()=>{})}
+function boom(){
+ try{
+  const C=new(window.AudioContext||window.webkitAudioContext)(),t=C.currentTime,out=C.createDynamicsCompressor(),g=C.createGain();
+  g.gain.value=.9;out.connect(g);g.connect(C.destination);
+  const L=C.sampleRate*2.2,b=C.createBuffer(1,L,C.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.2);
+  const n=C.createBufferSource(),f=C.createBiquadFilter(),ng=C.createGain();
+  n.buffer=b;f.type='lowpass';f.frequency.setValueAtTime(2400,t);f.frequency.exponentialRampToValueAtTime(70,t+1.8);
+  ng.gain.setValueAtTime(1.4,t);ng.gain.exponentialRampToValueAtTime(.001,t+2.1);
+  n.connect(f);f.connect(ng);ng.connect(out);n.start(t);
+  const o=C.createOscillator(),og=C.createGain();
+  o.type='sine';o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(28,t+.9);
+  og.gain.setValueAtTime(1.2,t);og.gain.exponentialRampToValueAtTime(.001,t+1.2);
+  o.connect(og);og.connect(out);o.start(t);o.stop(t+1.3);
+  setTimeout(()=>C.close(),3000);
+ }catch(e){}
+}
+let scareOK=false;
+function scare(){
+ const s=$('#scare');s.hidden=true;void s.offsetWidth;s.hidden=false;
+ scareOK=false;setTimeout(()=>{scareOK=true},1200);
+ boom();if(navigator.vibrate)navigator.vibrate([250,60,350]);
+}
+$('#bd').onclick=donate;$('#sx').onclick=scare;
+$('#scare').onclick=()=>{if(scareOK)$('#scare').hidden=true};
+new Image().src='scare.jpg';

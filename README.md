@@ -16,3 +16,7 @@ Diisi lewat tombol Pengaturan di app dan disimpan di localStorage browser masing
 
 ## Jika muncul "Gagal terhubung"
 Biasanya server API memblokir akses langsung dari browser (CORS). Isi Proxy CORS di Pengaturan, misalnya Cloudflare Worker milikmu sendiri.
+
+## Catatan
+- `keys.js` berisi apiKey bawaan. Repo ini publik, jadi siapa pun bisa membacanya.
+- `logo.png` dipakai sebagai ikon, `qris.jpg` untuk donasi, `scare.jpg` untuk easter egg (tombol `?` di taskbar).
