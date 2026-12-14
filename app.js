@@ -15,24 +15,33 @@ function dlg(t,b,ok){
  document.body.append(d);
  d.querySelectorAll('.x').forEach(x=>x.onclick=()=>d.remove());
  d.querySelector('.ok').onclick=()=>{if(ok(d)!==false)d.remove()};
+ return d;
 }
 
+let th=Object.assign({d:'#008080',a:'#000080',b:'#1084d0'},LS('theme')||{});
+function applyTheme(d,a,b,save){th={d,a,b};const s=document.documentElement.style;s.setProperty('--desk',d);s.setProperty('--t1',a);s.setProperty('--t2',b);if(save)SV('theme',th)}
+const mix=h=>'#'+[1,3,5].map(i=>{const c=parseInt(h.substr(i,2),16);return Math.round(c+(255-c)*.4).toString(16).padStart(2,'0')}).join('');
+const TH=[['Klasik','#008080','#000080','#1084d0'],['Biru Laut','#1d4e89','#0b2a52','#3b7fd4'],['Hutan','#2e6b3a','#1b4d2a','#4a9a5c'],['Ungu','#6a2c91','#4b0a78','#b24bd1'],['Marun','#7a2230','#5a0f1c','#c0485a'],['Oranye','#b8601e','#8a3b0c','#e89a4b'],['Gelap','#1b1b1b','#222222','#666666']];
+const CT=[['✉ Email','mailto:mzuhrulmilal@gmail.com'],['📷 Instagram','https://instagram.com/oezyabcd'],['🐙 GitHub','https://github.com/AxellAja'],['🎵 TikTok','https://www.tiktok.com/@oezyabcd'],['💬 WhatsApp','https://wa.me/6285726793717']];
+applyTheme(th.d,th.a,th.b);
+
 function renderList(){
- const f=($('#s').value||'').toLowerCase(),L=all(),g={};
+ const f=($('#s').value||'').toLowerCase().trim(),ws=f.split(/\s+/).filter(Boolean),L=all(),g={};let n=0;
  L.forEach((e,i)=>{
-  if(f&&!(e.n+e.c+e.path+P[e.p].name).toLowerCase().includes(f))return;
-  g[e.p]=g[e.p]||{};(g[e.p][e.c]=g[e.p][e.c]||[]).push(i);
+  if(ws.length){const hy=(e.n+' '+e.c+' '+e.path+' '+e.d+' '+P[e.p].name).toLowerCase();if(!ws.every(w=>hy.includes(w)))return}
+  g[e.p]=g[e.p]||{};(g[e.p][e.c]=g[e.p][e.c]||[]).push(i);n++;
  });
  let h='';
  for(const id in P){
-  const cs=g[id],n=cs?Object.values(cs).reduce((a,b)=>a+b.length,0):0;
-  if(f&&!n)continue;
-  h+=`<details ${f||id==='free'?'open':''}><summary>📁 ${esc(P[id].name)} (${n})</summary>`;
+  const cs=g[id],c=cs?Object.values(cs).reduce((a,b)=>a+b.length,0):0;
+  if(f&&!c)continue;
+  h+=`<details ${f||id==='free'?'open':''}><summary>📁 ${esc(P[id].name)} (${c})</summary>`;
   if(!cs)h+='<div class="em">Belum ada endpoint. Pakai ➕ Tambah Endpoint.</div>';
-  for(const c in cs)h+=`<details ${f?'open':''}><summary>${esc(c)}</summary>`+cs[c].map(i=>`<div class="it" data-i="${i}">📄 ${esc(L[i].n)}</div>`).join('')+'</details>';
+  for(const k in cs)h+=`<details ${f?'open':''}><summary>${esc(k)}</summary>`+cs[k].map(i=>`<div class="it" data-i="${i}">📄 ${esc(L[i].n)}</div>`).join('')+'</details>';
   h+='</details>';
  }
  $('#list').innerHTML=h||'<div class="em">Tidak ada fitur yang cocok.</div>';
+ $('#cnt').textContent=f?n+' fitur ditemukan':L.length+' fitur';
 }
 
 function show(i){
@@ -46,6 +55,40 @@ function show(i){
  if(innerWidth<=700)$('#det').scrollIntoView({behavior:'smooth'});
 }
 
+const kind=(u,k)=>{const x=u.split(/[?#]/)[0].toLowerCase();
+ if(/\.(png|jpe?g|gif|webp|avif|bmp)$/.test(x))return'img';
+ if(/\.(mp4|webm|mov|m4v)$/.test(x))return'vid';
+ if(/\.(mp3|m4a|ogg|wav|opus|aac|flac)$/.test(x))return'aud';
+ if(/thumb|cover|image|photo|poster|avatar|pic|img/i.test(k))return'img';
+ if(/video|mp4|nowm|watermark/i.test(k))return'vid';
+ if(/audio|mp3|music|sound/i.test(k))return'aud';
+ return'file'};
+const LBL={img:'Unduh Gambar',vid:'Unduh Video',aud:'Unduh Audio',file:'Unduh File'},
+ERR=` onerror="this.outerHTML='<small>Preview tidak bisa dimuat. Tombol unduh tetap bisa dipakai.</small>'"`;
+function cards(j){
+ const seen=new Set(),out=[];let n=0;
+ const walk=(o,k)=>{
+  const c={info:[],media:[]},sub=[];
+  const add=(v,key)=>{
+   if(typeof v==='string'&&/^https?:\/\/\S+$/i.test(v)){if(!seen.has(v)&&n<30){seen.add(v);n++;c.media.push({u:v,k:key,t:kind(v,key)})}}
+   else if(v&&typeof v==='object')sub.push([v,key]);
+   else if(v!==null&&v!==undefined&&v!==''&&!/^(status|success|code|creator|ok|developer)$/i.test(key)&&c.info.length<10)c.info.push([key,String(v)]);
+  };
+  if(Array.isArray(o))o.forEach(v=>add(v,k));else for(const key in o)add(o[key],key);
+  if(c.info.length||c.media.length)out.push(c);
+  sub.forEach(s=>{if(out.length<14)walk(s[0],s[1])});
+ };
+ walk(j,'');return out;
+}
+function card(c){
+ const ti=c.info.find(i=>/^(title|name|judul|caption)$/i.test(i[0])),
+ rows=c.info.filter(i=>i!==ti).map(i=>`<tr><td class="m">${esc(i[0])}</td><td>${esc(i[1].slice(0,140))}</td></tr>`).join(''),
+ po=(c.media.find(m=>m.t==='img')||{}).u,
+ pv=c.media.map(m=>m.t==='img'?`<img src="${esc(m.u)}" loading="lazy" alt="preview"${ERR}>`:m.t==='vid'?`<video src="${esc(m.u)}" controls playsinline preload="metadata"${po?` poster="${esc(po)}"`:''}${ERR}></video>`:m.t==='aud'?`<audio src="${esc(m.u)}" controls preload="none"${ERR}></audio>`:'').join(''),
+ bt=c.media.map(m=>`<a class="btn" href="${esc(m.u)}" target="_blank" rel="noopener" download="${esc(m.n||'')}">⬇ ${LBL[m.t]}${m.k?' · '+esc(m.k):''}</a>`).join('');
+ return `<fieldset>${ti?`<legend>${esc(ti[1].slice(0,60))}</legend>`:''}${pv}${rows?`<table>${rows}</table>`:''}<div class="bts">${bt}</div></fieldset>`;
+}
+const stat=r=>r.ok?`<p class="m">✔ Berhasil (${r.status})</p>`:`<p class="er">✖ Gagal (HTTP ${r.status})</p>`;
 async function run(){
  const e=cur,out=$('#out'),v={},h={};
  document.querySelectorAll('[data-q]').forEach(x=>v[x.dataset.q]=x.value.trim());
@@ -61,15 +104,17 @@ async function run(){
  if(m==='bearer')h.Authorization='Bearer '+keys[id];
  out.innerHTML='<p>⏳ Memuat…</p>';
  try{
-  const r=await fetch(proxy?proxy+encodeURIComponent(U.href):U.href,{headers:h}),t=r.headers.get('content-type')||'',
-  st=`<p class="${r.ok?'m':'er'}">HTTP ${r.status}</p>`;
-  if(/^(image|audio|video)\//.test(t)){out.innerHTML=st+media(URL.createObjectURL(await r.blob()),t);return}
+  const r=await fetch(proxy?proxy+encodeURIComponent(U.href):U.href,{headers:h}),t=r.headers.get('content-type')||'';
+  if(/^(image|audio|video)\//.test(t)){
+   const ty=t.startsWith('image')?'img':t.startsWith('audio')?'aud':'vid';
+   out.innerHTML=stat(r)+card({info:[],media:[{u:URL.createObjectURL(await r.blob()),k:'',t:ty,n:'hasil.'+(t.split('/')[1]||'bin').split(/[;+]/)[0]}]});return;
+  }
   const x=await r.text();let j=null;try{j=JSON.parse(x)}catch(_){}
-  const s=j?JSON.stringify(j,null,2):x.slice(0,5000),
-  urls=[...new Set(s.match(/https?:\/\/[^\s"'\\<>]+/g)||[])].slice(0,6);
-  out.innerHTML=st+urls.map(u=>media(u)).join('')
-   +(urls.length?'<p>'+urls.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.slice(0,70))}</a>`).join('<br>')+'</p>':'')
-   +`<pre>${esc(s)}</pre>`;
+  if(!j||typeof j!=='object'){out.innerHTML=stat(r)+`<pre>${esc(x.slice(0,5000))}</pre>`;return}
+  const cs=cards(j),msg=j.message||j.msg||j.error,bad=!r.ok||j.status===false||j.success===false;
+  out.innerHTML=(bad?`<p class="er">✖ Gagal${r.ok?'':' (HTTP '+r.status+')'}${typeof msg==='string'?': '+esc(msg.slice(0,200)):''}</p>`:`<p class="m">✔ Berhasil (${r.status})</p>`)
+   +cs.map(c=>card(c)).join('')
+   +`<details ${cs.length?'':'open'}><summary>Lihat data mentah</summary><pre>${esc(JSON.stringify(j,null,2).slice(0,20000))}</pre></details>`;
  }catch(_){
   out.innerHTML='<p class="er">Gagal terhubung. Penyebab umum: situs memblokir akses dari browser (CORS) atau jaringan bermasalah. Coba isi Proxy CORS di Pengaturan.</p>';
  }
@@ -77,15 +122,20 @@ async function run(){
 
 function settings(){
  const ops=[['query','apikey di URL'],['bearer','Header Bearer'],['none','Tanpa key']];
- dlg('⚙ Pengaturan',
-  Object.keys(P).filter(k=>k!=='free').map(k=>`<fieldset><legend>${esc(P[k].name)}</legend><input type="password" data-k="${k}" placeholder="apiKey" value="${esc(keys[k]||'')}" autocomplete="off"><select data-a="${k}">${ops.map(o=>`<option value="${o[0]}" ${mode(k)===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></fieldset>`).join('')
-  +`<fieldset><legend>Proxy CORS (opsional)</legend><input id="px" value="${esc(proxy)}" placeholder="https://proxy-kamu.workers.dev/?url="></fieldset><p class="m">Key hanya disimpan di browser ini.</p>`,
+ const d=dlg('⚙ Pengaturan',
+  `<fieldset><legend>Warna Tema</legend><div>${TH.map((t,i)=>`<button type="button" class="sw" data-th="${i}"><i style="background:${t[1]}"></i><i style="background:${t[2]}"></i>${t[0]}</button>`).join('')}</div><label>Warna latar<input type="color" id="c1" value="${th.d}"></label><label>Warna judul jendela<input type="color" id="c2" value="${th.a}"></label></fieldset>`
+  +Object.keys(P).filter(k=>k!=='free').map(k=>`<fieldset><legend>${esc(P[k].name)}</legend><input type="password" data-k="${k}" placeholder="apiKey" value="${esc(keys[k]||'')}" autocomplete="off"><select data-a="${k}">${ops.map(o=>`<option value="${o[0]}" ${mode(k)===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></fieldset>`).join('')
+  +`<fieldset><legend>Proxy CORS (opsional)</legend><input id="px" value="${esc(proxy)}" placeholder="https://proxy-kamu.workers.dev/?url="></fieldset>`
+  +`<fieldset><legend>Kontak Developer</legend>${CT.map(c=>`<a class="btn" href="${c[1]}"${c[1].startsWith('mailto')?'':' target="_blank" rel="noopener"'}>${c[0]}</a>`).join('')}</fieldset><p class="m">Key hanya disimpan di browser ini.</p>`,
   d=>{
    d.querySelectorAll('[data-k]').forEach(i=>{keys[i.dataset.k]=i.value.trim()});
    d.querySelectorAll('[data-a]').forEach(i=>{auth[i.dataset.a]=i.value});
    proxy=d.querySelector('#px').value.trim();
    SV('keys',keys);SV('auth',auth);SV('proxy',proxy);
   });
+ d.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{const t=TH[b.dataset.th];applyTheme(t[1],t[2],t[3],true);d.querySelector('#c1').value=t[1];d.querySelector('#c2').value=t[2]});
+ d.querySelector('#c1').oninput=e=>applyTheme(e.target.value,th.a,th.b,true);
+ d.querySelector('#c2').oninput=e=>applyTheme(th.d,e.target.value,mix(e.target.value),true);
 }
 
 function addEp(){
@@ -133,3 +183,8 @@ function scare(){
 $('#bd').onclick=donate;$('#sx').onclick=scare;
 $('#scare').onclick=()=>{if(scareOK)$('#scare').hidden=true};
 new Image().src='scare.jpg';
+
+function changelog(){dlg('📜 Changelog',window.CHANGELOG.map(c=>`<fieldset><legend>v${esc(c.v)} · ${esc(c.d)}</legend><ul>${c.t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></fieldset>`).join(''),()=>{})}
+$('#bc').onclick=changelog;
+$('#sc').onclick=()=>{$('#s').value='';renderList();$('#s').focus()};
+$('#ver').textContent='v'+window.CHANGELOG[0].v;
