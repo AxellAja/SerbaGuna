@@ -39,5 +39,16 @@ window.ENDPOINTS=[
 ['nex','Downloader','Instagram','/downloader/instagram','url'],
 ['nex','Downloader','Pinterest','/downloader/pinterest','url'],
 ['nex','Downloader','Douyin','/downloader/douyin','url'],
-['nex','Downloader','Google Drive','/downloader/googledrive','url']
+['nex','Downloader','Google Drive','/downloader/googledrive','url'],
+['cld','Downloader','Terabox','/downloader/terabox','url'],
+['cld','Downloader','TikTok','/downloader/tiktok','url'],
+['cld','Downloader','CapCut','/downloader/capcut','url'],
+['cld','Downloader','Instagram','/downloader/instagram','url'],
+['cld','Downloader','YouTube','/downloader/youtube?all=0','url,format=mp3*|144|240|360|480|720|1080','Format mp3 untuk audio, angka untuk resolusi video.'],
+['cld','Downloader','Pinterest','/downloader/pinterest','url'],
+['cld','Downloader','Spotify','/downloader/spotify','query','Isi kata kunci pencarian lagu.'],
+['cld','Downloader','MediaFire','/downloader/mediafire','url'],
+['cld','Maker','Auvalys Poster','/maker/auvalys-poster','songs,imageUrl','Pisahkan lagu dengan tanda |, contoh: lagu 1|lagu 2. imageUrl diisi URL gambar.'],
+['cld','Maker','Auralys V2','/maker/auralys-v2','imageUrl,spotify1,spotify2?,spotify3?,spotify4?,version:orbit,ratio:9:16','Spotify 2 sampai 4 opsional.'],
+['cld','Maker','Audio Sticker','/maker/audio-sticker','url,start:0,duration=1|2|3|4|5*|6|7|8|9|10|11|12,pack:Create by,author:Xero,format=json*|sticker|audio','Durasi 1 sampai 12 detik. Format: json, sticker, atau audio.']
 ];
