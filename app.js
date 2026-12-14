@@ -4,7 +4,8 @@ LS=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
 SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
 P=window.PROVIDERS;
 let keys=Object.assign({},window.DEFAULT_KEYS,LS('keys')||{}),auth=LS('auth')||{},proxy=LS('proxy')||'',custom=LS('custom')||[],cur=null;
-const all=()=>window.ENDPOINTS.map(a=>({p:a[0],c:a[1],n:a[2],path:a[3],q:a[4]?a[4].split(','):[],d:a[5]||''})).concat(custom);
+const pq=s=>{const o={},q=s?s.split(',').map(x=>{const[n,v]=x.split('=');if(v)o[n]=v.split('|');return n}):[];return{q,o}};
+const all=()=>window.ENDPOINTS.map(a=>({p:a[0],c:a[1],n:a[2],path:a[3],...pq(a[4]),d:a[5]||''})).concat(custom);
 const mode=id=>auth[id]||(P[id]||{}).auth||'none';
 const media=(u,t)=>{t=t||u;return /image\/|\.(png|jpe?g|gif|webp)(\?|$)/i.test(t)?`<img src="${esc(u)}" alt="hasil">`:/video\/|\.(mp4|webm)(\?|$)/i.test(t)?`<video src="${esc(u)}" controls></video>`:/audio\/|\.(mp3|m4a|ogg|wav)(\?|$)/i.test(t)?`<audio src="${esc(u)}" controls></audio>`:''};
 
@@ -37,7 +38,7 @@ function renderList(){
 function show(i){
  cur=all()[i];const e=cur,pr=P[e.p];
  $('#det').innerHTML=`<h3>${esc(e.n)}</h3><p class="m">${esc(pr.name)} › ${esc(e.c)}<br><code>${esc(e.path||'URL lengkap')}</code></p>${e.d?`<p>${esc(e.d)}</p>`:''}`
-  +e.q.map(q=>`<label>${esc(q)}<input data-q="${esc(q)}" placeholder="${esc(q)}" autocomplete="off"></label>`).join('')
+  +e.q.map(q=>{const op=(e.o||{})[q];return `<label>${esc(q)}${op?`<select data-q="${esc(q)}">${op.map(x=>`<option${x.endsWith('*')?' selected':''}>${esc(x.replace('*',''))}</option>`).join('')}</select>`:`<input data-q="${esc(q)}" placeholder="${esc(q)}" autocomplete="off">`}</label>`}).join('')
   +'<p><button id="go">▶ Jalankan</button></p><div id="out"></div>';
  $('#go').onclick=run;
  document.querySelectorAll('[data-q]').forEach(x=>x.onkeydown=ev=>{if(ev.key==='Enter')run()});

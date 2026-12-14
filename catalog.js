@@ -32,5 +32,12 @@ window.ENDPOINTS=[
 ['lol','Entertainment','Alay','/api/alay','text','Ubah teks jadi 4l4y.'],
 ['lol','Entertainment','Asah Otak','/api/tebak/asahotak',''],
 ['lol','Entertainment','Akinator Start','/api/akinator/start',''],
-['lol','Islami','Asmaul Husna','/api/asmaulhusna','','Asmaul Husna acak.']
+['lol','Islami','Asmaul Husna','/api/asmaulhusna','','Asmaul Husna acak.'],
+['nex','Downloader','YouTube MP4','/downloader/ytmp4','url,resolusi=360|480|720*|1080|1440|2160','Unduh video YouTube. Pilih resolusi.'],
+['nex','Downloader','YouTube MP3','/downloader/ytmp3','url','Unduh audio YouTube.'],
+['nex','Downloader','TikTok','/downloader/tiktok','url'],
+['nex','Downloader','Instagram','/downloader/instagram','url'],
+['nex','Downloader','Pinterest','/downloader/pinterest','url'],
+['nex','Downloader','Douyin','/downloader/douyin','url'],
+['nex','Downloader','Google Drive','/downloader/googledrive','url']
 ];
