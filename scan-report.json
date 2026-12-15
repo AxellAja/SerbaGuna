@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14 21:53 UTC",
+ "updated": "2026-12-15 22:25 UTC",
  "providers": {
   "lol": {
    "pages": 81,
@@ -13,9 +13,9 @@
     "/api/badboy"
    ],
    "err_contoh": [
-    "https://api.lolhuman.xyz/api/ephoto1/avatarlolnew?apikey=beta&text=LoLHuman -> HTTPError 404",
-    "https://api.lolhuman.xyz/api/primbon/artimimpi?apikey=beta&query=mobil -> HTTPError 404",
-    "https://api.lolhuman.xyz/api/ephoto1/aovwall?apikey=beta&text=LoLHuman -> HTTPError 404"
+    "https://api.lolhuman.xyz/api/random/art?apikey=beta -> HTTPError 404",
+    "https://api.lolhuman.xyz/api/akinator/start?apikey=beta -> HTTPError 404",
+    "https://api.lolhuman.xyz/api/primbon/artimimpi?apikey=beta&query=mobil -> HTTPError 404"
    ]
   },
   "gen": {
@@ -30,9 +30,9 @@
     "/api/ai/aibaby"
    ],
    "err_contoh": [
-    "https://api.gencipta.com/_next/static/chunks/${a} -> HTTPError 404",
     "https://api.gencipta.com/cdn-cgi/l/email-protection -> HTTPError 404",
-    "https://api.gencipta.com/id/status -> HTTPError 404"
+    "https://api.gencipta.com/id/status -> HTTPError 404",
+    "https://api.gencipta.com/_next/static/chunks/${t} -> HTTPError 404"
    ]
   },
   "fgsi": {
@@ -41,7 +41,7 @@
    "endpoints": 0,
    "contoh": [],
    "err_contoh": [
-    "https://fgsi.dpdns.org/feature/all -> HTTPError 403"
+    "https://fgsi.dpdns.org/feature/all -> URLError "
    ],
    "dipakai": "data lama (0)"
   },
@@ -54,8 +54,8 @@
     "https://api.nexray.eu.cc/introduction -> HTTPError 404"
    ],
    "sample": [
-    "https://api.nexray.eu.cc/category/downloader",
-    "            \n                        \n                            \n                            \n                            \n                                \n                                \n                                <div class=\"bg-[#212121] border border-[#2E2E2E] api-item overflow-hidden rounded-xl\" data-method=\"get\" data-path=\"/downloader/tiktok\" data-alias=\"TikTok\">\n                                    <button onclick=\"toggleEndpoint(31)\" class=\"w-full text-left\">\n                                        <div class=\"px-4 py-3.5 flex items-center justify-between gap-3 bg-[#212121]\">\n                                            <div class=\"flex items-center min-w-0 flex-1 gap-3\">\n      "
+    "https://api.nexray.eu.cc/category/search",
+    "                \n                        \n                            \n                            \n                            \n                                \n                                \n                                <div class=\"bg-[#212121] border border-[#2E2E2E] api-item overflow-hidden rounded-xl\" data-method=\"get\" data-path=\"/search/tiktok\" data-alias=\"TikTok\">\n                                    <button onclick=\"toggleEndpoint(26)\" class=\"w-full text-left\">\n                                        <div class=\"px-4 py-3.5 flex items-center justify-between gap-3 bg-[#212121]\">\n                                            <div class=\"flex items-center min-w-0 flex-1 gap-3\">\n      "
    ],
    "dipakai": "data lama (0)"
   },
