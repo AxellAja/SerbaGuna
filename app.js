@@ -29,11 +29,11 @@ const normE=a=>{
  if(!cat){cat='Lainnya';for(const[k,r]of KR)if(r.test(last)){cat=k;break}}
  return[p,cat,pretty(last),path,q,pv?'Path memuat contoh nilai. Ganti lewat Lanjutan › Path.':(d||''),pv];
 };
-const seenP=new Set(),GEN=(window.GENERATED||[]).map(normE).filter(a=>{if(!a)return false;const k=a[0]+a[3].toLowerCase();if(seenP.has(k))return false;seenP.add(k);return true});
+const seenP=new Set(window.ENDPOINTS.map(a=>a[0]+a[3].split('?')[0].toLowerCase())),GEN=(window.GENERATED||[]).map(normE).filter(a=>{if(!a)return false;const k=a[0]+a[3].toLowerCase();if(seenP.has(k))return false;seenP.add(k);return true});
 GEN.sort((a,b)=>a[1].localeCompare(b[1])||a[2].localeCompare(b[2]));
 const dup={};GEN.forEach(a=>{const k=a[0]+'|'+a[1]+'|'+a[2];dup[k]=(dup[k]||0)+1});
 GEN.forEach(a=>{if(dup[a[0]+'|'+a[1]+'|'+a[2]]>1){const s=a[3].split('/').filter(Boolean);if(s.length>1)a[2]+=' ('+pretty(s[s.length-2])+')'}});
-const ALL0=window.ENDPOINTS.concat(GEN).map(a=>({p:a[0],c:a[1],n:a[2],path:a[3],...pq(a[4]),d:a[5]||'',pv:a[6]}));
+const ALL0=window.ENDPOINTS.concat(GEN).map(a=>({p:a[0],c:a[1],n:a[2],path:a[3],...pq(a[4]),d:a[5]||'',pv:a[6],m:a[7],ph:a[8]||{}}));
 const all=()=>ALL0.concat(custom);
 const mode=id=>auth[id]||(P[id]||{}).auth||'none';
 const media=(u,t)=>{t=t||u;return /image\/|\.(png|jpe?g|gif|webp)(\?|$)/i.test(t)?`<img src="${esc(u)}" alt="hasil">`:/video\/|\.(mp4|webm)(\?|$)/i.test(t)?`<video src="${esc(u)}" controls></video>`:/audio\/|\.(mp3|m4a|ogg|wav)(\?|$)/i.test(t)?`<audio src="${esc(u)}" controls></audio>`:''};
@@ -93,9 +93,9 @@ function hintH(msg,e){
 function show(i){
  cur=all()[i];const e=cur,pr=P[e.p],free=e.q.includes('__q');
  $('#det').innerHTML=`<p class="bkp"><button class="back" id="bk">◀ Kembali ke daftar</button></p><h3>${esc(e.n)} ${e.p==='free'?'':`<button type="button" class="star" id="sf" aria-label="Favorit">${lsj('fav',[]).includes(ek(e))?'★':'☆'}</button>`}</h3><p class="m">${esc(pr.name)} › ${esc(e.c)}<br><code>${esc(e.path||'URL lengkap')}</code></p>${e.d?`<p>${esc(e.d)}</p>`:''}`
-  +e.q.filter(q=>q!=='__q').map(q=>{const op=(e.o||{})[q];return `<label>${esc(q)}${(e.z||{})[q]?' (opsional)':''}${op?`<select data-q="${esc(q)}">${op.map(x=>`<option${x.endsWith('*')?' selected':''}>${esc(x.replace('*',''))}</option>`).join('')}</select>`:`<input data-q="${esc(q)}" placeholder="${esc(q)}" value="${esc((e.v||{})[q]||'')}" autocomplete="off">${isF(q,e)?`<input type="file" data-f="${esc(q)}" accept="image/*,video/*,audio/*">`:''}`}</label>`}).join('')
+  +e.q.filter(q=>q!=='__q').map(q=>{const op=(e.o||{})[q];return `<label>${esc(q)}${(e.z||{})[q]?' (opsional)':''}${op?`<select data-q="${esc(q)}">${op.map(x=>`<option${x.endsWith('*')?' selected':''}>${esc(x.replace('*',''))}</option>`).join('')}</select>`:`<input data-q="${esc(q)}" placeholder="${esc((e.ph||{})[q]||q)}" value="${esc((e.v||{})[q]||'')}" autocomplete="off">${isF(q,e)?`<input type="file" data-f="${esc(q)}" accept="image/*,video/*,audio/*">`:''}`}</label>`}).join('')
   +(free?`<fieldset><legend>Parameter</legend><div id="pb"></div><button type="button" id="pa">➕ Tambah parameter</button><datalist id="pl">${KP.map(k=>`<option value="${k}">`).join('')}</datalist><p class="m">Nama parameter endpoint ini belum diketahui. Isi nama dan nilainya. Kalau gagal, hasilnya akan menyarankan parameter yang diminta server.</p></fieldset>`:'')
-  +(e.p!=='free'?`<details ${e.pv?'open':''}><summary>Lanjutan</summary><label>Path (boleh diedit, mis. untuk ID di URL)<input id="pe" value="${esc(e.path)}"></label><label>Metode<select id="mt"><option>GET</option><option>POST JSON</option><option>POST form</option></select></label></details>`:'')
+  +(e.p!=='free'?`<details ${e.pv||(e.m&&e.m!=='GET')?'open':''}><summary>Lanjutan</summary><label>Path (boleh diedit, mis. untuk ID di URL)<input id="pe" value="${esc(e.path)}"></label><label>Metode<select id="mt">${['GET','POST JSON','POST form'].map(o=>`<option${(e.m||'GET')===o?' selected':''}>${o}</option>`).join('')}</select></label></details>`:'')
   +'<p><button id="go">▶ Jalankan</button></p><div id="out"></div>';
  $('#go').onclick=run;$('#bk').onclick=()=>{$('#app').classList.remove('vd');renderList()};
  if($('#sf'))$('#sf').onclick=()=>{const k=ek(e),f=lsj('fav',[]),i=f.indexOf(k);if(i>=0)f.splice(i,1);else f.unshift(k);SV('fav',f);$('#sf').textContent=i>=0?'☆':'★';toast(i>=0?'Dihapus dari favorit':'Ditambah ke favorit')};
