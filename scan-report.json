@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-16 13:51 UTC",
+ "updated": "2026-12-17 01:25 UTC",
  "providers": {
   "lol": {
    "pages": 81,
-   "errors": 1123,
+   "errors": 549,
    "endpoints": 555,
    "contoh": [
     "/api/agedetect",
@@ -13,9 +13,9 @@
     "/api/badboy"
    ],
    "err_contoh": [
-    "https://api.lolhuman.xyz/api/quran/audio/18/1?apikey=beta -> HTTPError 404",
-    "https://api.lolhuman.xyz/api/agedetect?apikey=beta&img=https://i.ibb.co/7rm5tWM/maxresdefault.jpg -> HTTPError 404",
-    "https://api.lolhuman.xyz/api/photooxy2/arcade8bit?apikey=beta&text1=LoL&text2=Human -> HTTPError 404"
+    "https://api.lolhuman.xyz/feature/primbon/jodoh -> HTTPError 429",
+    "https://api.lolhuman.xyz/feature/primbon/jadian -> HTTPError 429",
+    "https://api.lolhuman.xyz/feature/primbon/tebak-gender -> HTTPError 429"
    ]
   },
   "gen": {
@@ -48,16 +48,17 @@
   "nex": {
    "pages": 23,
    "errors": 1,
-   "endpoints": 0,
-   "contoh": [],
+   "endpoints": 361,
+   "contoh": [
+    "/ai/Natalie",
+    "/ai/alisia",
+    "/ai/andisearch",
+    "/ai/bypass",
+    "/ai/chatgpt"
+   ],
    "err_contoh": [
     "https://api.nexray.eu.cc/introduction -> HTTPError 404"
-   ],
-   "sample": [
-    "https://api.nexray.eu.cc/category/tools",
-    "                 \n                        \n                            \n                            \n                            \n                                \n                                \n                                <div class=\"bg-[#212121] border border-[#2E2E2E] api-item overflow-hidden rounded-xl\" data-method=\"get\" data-path=\"/tools/tiktokearnings\" data-alias=\"TikTok Earnings\">\n                                    <button onclick=\"toggleEndpoint(36)\" class=\"w-full text-left\">\n                                        <div class=\"px-4 py-3.5 flex items-center justify-between gap-3 bg-[#212121]\">\n                                            <div class=\"flex items-center min-w-0 flex"
-   ],
-   "dipakai": "data lama (0)"
+   ]
   },
   "neo": {
    "pages": 31,
@@ -67,7 +68,7 @@
    "err_contoh": [
     "https://api.neoxr.eu/cdn-cgi/l/email-protection -> HTTPError 404"
    ],
-   "dipakai": "data lama (2)"
+   "dipakai": "data lama (0)"
   },
   "ana": {
    "pages": 11,
