@@ -39,6 +39,17 @@ def addq(ps, qs):
             ps.add(k)
 
 
+def extract_dp(txt):
+    out = {}
+    for blk in re.split(r'(?=data-path=")', txt)[1:]:
+        m = re.match(r'data-path="(/[A-Za-z0-9_\-/]+)"', blk)
+        if not m or not pathok(m.group(1).rstrip('/')):
+            continue
+        ps = {x for x in re.findall(r"""(?:name|data-param|data-name)=["']([A-Za-z0-9_\-]{1,30})["']""", blk[:3000]) if x.lower() not in SKIPQ | {'method', 'path', 'alias'}}
+        out.setdefault(m.group(1).rstrip('/'), set()).update(ps)
+    return out
+
+
 def extract(txt, hosts):
     out = {}
     t = txt.replace('\\/', '/').replace('&amp;', '&').replace('\\u0026', '&')
@@ -51,6 +62,8 @@ def extract(txt, hosts):
         p = m.group(1).rstrip('/')
         if pathok(p):
             addq(out.setdefault(p, set()), m.group(2))
+    for p, ps in extract_dp(t).items():
+        out.setdefault(p, set()).update(ps)
     for m in re.finditer(r"""["'](?:path|endpoint|route|uri|url)["']\s*:\s*["'](/[A-Za-z0-9_\-/]+)["']""", t):
         p = m.group(1).rstrip('/')
         if pathok(p) and p.count('/') >= 2:
@@ -63,6 +76,8 @@ def links(txt, base, hosts):
     for m in re.finditer(r"""(?:href|src)=["']([^"'#\s]+)""", txt):
         u = urllib.parse.urljoin(base, html.unescape(m.group(1)))
         pu = urllib.parse.urlparse(u)
+        if 'apikey=' in pu.query.lower():
+            continue
         if pu.netloc in hosts and not re.search(r'\.(png|jpe?g|gif|svg|ico|css|woff2?|ttf|webp|mp4|mp3|zip|apk)$', pu.path, re.I):
             out.add(u)
     return out
@@ -124,7 +139,7 @@ def main():
         if ents:
             gen += ents
         else:
-            keep = [e for e in old if e[0] == pid]
+            keep = [e for e in old if e[0] == pid and pathok(e[3]) and not re.search(r'/(statistic|tos)$', e[3])]
             gen += keep
             r['dipakai'] = 'data lama (%d)' % len(keep)
         rep['providers'][pid] = r
