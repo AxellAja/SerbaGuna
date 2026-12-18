@@ -4,10 +4,10 @@ gen:{name:'GenCipta',base:'https://gateway.gencipta.com',auth:'bearer'},
 fgsi:{name:'Fgsi',base:'https://fgsi.dpdns.org',auth:'query'},
 nex:{name:'Nexray',base:'https://api.nexray.eu.cc',auth:'none'},
 neo:{name:'Neoxr',base:'https://api.neoxr.eu',auth:'query'},
-ana:{name:'Anabot',base:'https://anabot.my.id',auth:'none'},
+ana:{name:'Anabot',base:'https://anabot.my.id',auth:'query'},
 cld:{name:'API Cloud',base:'https://api-cloud.my.id',auth:'none'},
 faa:{name:'API Faa',base:'https://api-faa.my.id',auth:'none'},
-rin:{name:'Xrina (Rin)',base:'https://apiii-xrina.my.id',auth:'none'},
+rin:{name:'Xrina (Rin)',base:'https://apiii-xrina.my.id',auth:'query'},
 vel:{name:'Velyn',base:'https://velyn.hto.lol',auth:'query'},
 free:{name:'Request Bebas',base:'',auth:'none'}};
 // [provider, kategori, nama, path, parameter (pisah koma), deskripsi]

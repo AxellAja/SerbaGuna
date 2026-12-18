@@ -93,11 +93,14 @@ def entry(pid, p, ps):
 
 
 def load_manual():
-    try:
-        t = open('catalog.js', encoding='utf-8').read()
-    except OSError:
-        return set()
-    return {(m.group(1), m.group(2)) for m in re.finditer(r"\['(\w+)','[^']*','[^']*','(/[^'?]*)", t)}
+    out = set()
+    for f in ('catalog.js', 'catalog.docs.js'):
+        try:
+            t = open(f, encoding='utf-8').read()
+        except OSError:
+            continue
+        out |= {(m.group(1), m.group(2)) for m in re.finditer(r"""\[\s*["'](\w+)["']\s*,\s*["'][^"']*["']\s*,\s*["'][^"']*["']\s*,\s*["'](/[^"'?]*)""", t)}
+    return out
 
 
 def load_old():
