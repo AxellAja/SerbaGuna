@@ -33,7 +33,7 @@ const seenP=new Set(window.ENDPOINTS.map(a=>a[0]+a[3].split('?')[0].toLowerCase(
 GEN.sort((a,b)=>a[1].localeCompare(b[1])||a[2].localeCompare(b[2]));
 const dup={};GEN.forEach(a=>{const k=a[0]+'|'+a[1]+'|'+a[2];dup[k]=(dup[k]||0)+1});
 GEN.forEach(a=>{if(dup[a[0]+'|'+a[1]+'|'+a[2]]>1){const s=a[3].split('/').filter(Boolean);if(s.length>1)a[2]+=' ('+pretty(s[s.length-2])+')'}});
-const ALL0=window.ENDPOINTS.concat(GEN).map(a=>({p:a[0],c:a[1],n:a[2],path:a[3],...pq(a[4]),d:a[5]||'',pv:a[6],m:a[7],ph:a[8]||{}}));
+const ALL0=window.ENDPOINTS.concat(GEN).map(a=>({p:a[0],c:a[1],n:a[2],path:a[3],...pq(a[4]),d:a[5]||'',pv:a[6],m:a[7],ph:a[8]||{},k:a[9]}));
 const all=()=>ALL0.concat(custom);
 const mode=id=>auth[id]||(P[id]||{}).auth||'none';
 const media=(u,t)=>{t=t||u;return /image\/|\.(png|jpe?g|gif|webp)(\?|$)/i.test(t)?`<img src="${esc(u)}" alt="hasil">`:/video\/|\.(mp4|webm)(\?|$)/i.test(t)?`<video src="${esc(u)}" controls></video>`:/audio\/|\.(mp3|m4a|ogg|wav)(\?|$)/i.test(t)?`<audio src="${esc(u)}" controls></audio>`:''};
@@ -197,11 +197,11 @@ async function run0(){
   catch(_){out.innerHTML='<p class="er">Upload gagal. Server mungkin memblokir upload dari browser (CORS) atau semua key kena limit. Tempel URL file langsung sebagai gantinya.</p>';return}
  }
  let U;
- const pe=document.querySelector('#pe'),pth=(pe&&pe.value.trim())||e.path,mt=(document.querySelector('#mt')||{}).value||'GET';
+ const pe=document.querySelector('#pe'),pth0=(pe&&pe.value.trim())||e.path,pth=pth0.replace(/\{(\w+)\}/g,(x,k)=>encodeURIComponent(v[k]||'')),mt=(document.querySelector('#mt')||{}).value||'GET';
  try{U=new URL(e.p==='free'?v.url:P[e.p].base+(pth.startsWith('/')?pth:'/'+pth))}catch(_){out.innerHTML='<p class="er">URL tidak valid. Periksa kolom yang diisi.</p>';return}
- if(e.p!=='free')e.q.forEach(q=>{if(q!=='__q'&&v[q])U.searchParams.set(q,v[q])});
+ if(e.p!=='free')e.q.forEach(q=>{if(q!=='__q'&&v[q]&&!pth0.includes('{'+q+'}'))U.searchParams.set(q,v[q])});
  document.querySelectorAll('#pb .row').forEach(r=>{const n=r.querySelector('.pn').value.trim(),val=r.querySelector('.pv').value.trim();if(n&&val)U.searchParams.set(n,val)});
- const id=e.p==='free'?Object.keys(P).find(k=>P[k].base&&U.href.startsWith(P[k].base)):e.p,m=id?mode(id):'none',own=U.searchParams.has('apikey'),
+ const id=e.p==='free'?Object.keys(P).find(k=>P[k].base&&U.href.startsWith(P[k].base)):e.p,m=id&&e.k!==0?mode(id):'none',own=U.searchParams.has('apikey'),
  ks=m==='none'||own?[null]:kl(id);
  if(!ks.length){out.innerHTML=`<p class="er">${esc(P[id].name)} butuh apiKey. Isi dulu di Pengaturan.</p><button id="gs">⚙ Buka Pengaturan</button>`;$('#gs').onclick=settings;return}
  out.innerHTML='<p>⏳ Memuat…</p><div class="prog"><i></i></div>';{const cu=new URL(U.href);cu.searchParams.delete('apikey');lastUrl=cu.href}
@@ -209,7 +209,7 @@ async function run0(){
  try{
   for(;used<ks.length;used++){
    const k=ks[(s0+used)%ks.length],V=new URL(U.href),h={};
-   if(k){if(m==='query')V.searchParams.set('apikey',k);if(m==='bearer')h.Authorization='Bearer '+k}
+   if(k){if(m==='query')V.searchParams.set('apikey',k);if(m==='bearer')h.Authorization='Bearer '+k;if(m==='xkey')h['x-api-key']=k}
    const init={headers:h};
    if(mt!=='GET'){const bo={};[...V.searchParams].forEach(([x,y])=>{if(x!=='apikey'){bo[x]=y;V.searchParams.delete(x)}});init.method='POST';if(mt==='POST JSON'){h['Content-Type']='application/json';init.body=JSON.stringify(bo)}else init.body=new URLSearchParams(bo)}
    const r=await fetchT(proxy?proxy+encodeURIComponent(V.href):V.href,init,25000),t=r.headers.get('content-type')||'';
@@ -221,7 +221,7 @@ async function run0(){
   if(used>=ks.length)used=ks.length-1;
   if(ks[0])kix[id]=(s0+used)%ks.length;
   const{r,t,b,x,j}=res,note=(used>0?`<p class="m">🔁 Key dialihkan ke cadangan #${(s0+used)%ks.length+1}</p>`:'')+(res.lim&&ks[0]?'<p class="er">Semua key kena limit atau ditolak.</p>':'');
-  mark(e,r.status,pth===e.path);
+  mark(e,r.status,pth0===e.path);
   if(b){
    const ty=t.startsWith('image')?'img':t.startsWith('audio')?'aud':'vid';
    out.innerHTML=note+stat(r)+card({info:[],media:[{u:URL.createObjectURL(b),k:'',t:ty,n:'hasil.'+(t.split('/')[1]||'bin').split(/[;+]/)[0]}]});return;
@@ -237,7 +237,7 @@ async function run0(){
 }
 
 function settings(){
- const ops=[['query','apikey di URL'],['bearer','Header Bearer'],['none','Tanpa key']];
+ const ops=[['query','apikey di URL'],['bearer','Header Bearer'],['xkey','Header x-api-key'],['none','Tanpa key']];
  const d=dlg('⚙ Pengaturan',
   `<fieldset><legend>Warna Tema</legend><div>${TH.map((t,i)=>`<button type="button" class="sw" data-th="${i}"><i style="background:${t[1]}"></i><i style="background:${t[2]}"></i>${t[0]}</button>`).join('')}</div><label>Warna latar<input type="color" id="c1" value="${th.d}"></label><label>Warna judul jendela<input type="color" id="c2" value="${th.a}"></label></fieldset>`
   +Object.keys(P).filter(k=>k!=='free').map(k=>`<fieldset><legend>${esc(P[k].name)}</legend><input type="password" data-k="${k}" placeholder="apiKey" value="${esc(keys[k]||'')}" autocomplete="off"><select data-a="${k}">${ops.map(o=>`<option value="${o[0]}" ${mode(k)===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></fieldset>`).join('')

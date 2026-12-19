@@ -1,5 +1,6 @@
 // Tambahkan entri baru di paling atas setiap ada perubahan atau update.
 window.CHANGELOG=[
+{v:'1.9.0',d:'2026-12-18',t:['Provider baru: Onlym (383), Renz (117), API Indonesia (255), IrengCloud (75), Lumi Base (18), dan Sanka Vollerei (11).','Xrina kini memakai data resmi (parameter, pilihan, dan penanda wajib apiKey).','Endpoint yang tidak butuh apiKey kini bisa dipakai tanpa key. Ada mode Header x-api-key dan dukungan parameter di path.']},
 {v:'1.8.0',d:'2026-12-17',t:['Tambah endpoint dari halaman dokumentasi yang disimpan: Anabot (403), API Faa (152), API Cloud (236), dan Xrina (504), lengkap dengan parameter dan petunjuk isian.','Anabot dan Xrina butuh apiKey, isi di Pengaturan.','Pemindai kini mengenali katalog dokumentasi supaya tidak menambah entri ganda.']},
 {v:'1.7.0',d:'2026-12-17',t:['Tambah 157 endpoint Velyn (10 kategori) lengkap dengan parameter, contoh isian, dan keterangan wajib atau opsional.','Form menampilkan contoh isian sebagai petunjuk, dan metode bawaan POST untuk endpoint yang memang butuh POST.']},
 {v:'1.6.1',d:'2026-12-17',t:['Katalog bertambah 361 endpoint Nexray lewat pemindai. Total sekarang sekitar 2.100 endpoint.','Pemindai otomatis lebih tahan banting: hasil tidak hilang kalau repo berubah saat pemindaian berjalan.']},

@@ -9,6 +9,12 @@ cld:{name:'API Cloud',base:'https://api-cloud.my.id',auth:'none'},
 faa:{name:'API Faa',base:'https://api-faa.my.id',auth:'none'},
 rin:{name:'Xrina (Rin)',base:'https://apiii-xrina.my.id',auth:'query'},
 vel:{name:'Velyn',base:'https://velyn.hto.lol',auth:'query'},
+onl:{name:'Onlym',base:'https://onlym.my.id',auth:'query'},
+rnz:{name:'Renz',base:'https://api.renz.my.id',auth:'none'},
+aid:{name:'API Indonesia',base:'https://use.apiindonesia.id',auth:'xkey'},
+irc:{name:'IrengCloud',base:'https://apiku.irengcloud.com',auth:'none'},
+lum:{name:'Lumi Base',base:'https://api.lumi-base.my.id',auth:'none'},
+snk:{name:'Sanka Vollerei',base:'https://www.sankavollerei.web.id',auth:'query'},
 free:{name:'Request Bebas',base:'',auth:'none'}};
 // [provider, kategori, nama, path, parameter (pisah koma), deskripsi]
 window.ENDPOINTS=[
