@@ -22,3 +22,7 @@ Biasanya server API memblokir akses langsung dari browser (CORS). Isi Proxy CORS
 - `logo.png` dipakai sebagai ikon dan `qris.jpg` untuk donasi.
 - Beberapa apiKey cadangan per provider ditulis dipisah tanda `|`. Otomatis berpindah saat kena limit.
 - `scripts/scan.py` memindai dokumentasi API setiap hari (GitHub Actions) dan menulis `catalog.generated.js` serta `scan-report.json`.
+
+## Tampilan
+- Layar lebar (>= 900px) memakai tampilan desktop berjendela (`desktop.css`, `desktop.js`). Layar HP memakai tampilan satu kolom.
+- Situs ini statis, jadi bisa dideploy ke GitHub Pages maupun Vercel tanpa build.
