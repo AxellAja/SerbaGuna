@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-23 09:22 UTC",
+ "updated": "2026-12-24 09:38 UTC",
  "providers": {
   "lol": {
-   "pages": 86,
-   "errors": 550,
+   "pages": 81,
+   "errors": 549,
    "endpoints": 555,
    "contoh": [
     "/api/agedetect",
@@ -13,14 +13,14 @@
     "/api/badboy"
    ],
    "err_contoh": [
-    "https://api.lolhuman.xyz/cdn-cgi/l/email-protection -> HTTPError 404",
-    "https://api.lolhuman.xyz/feature/information/countdown-date -> HTTPError 429",
-    "https://api.lolhuman.xyz/feature/information/info-gempa -> HTTPError 429"
+    "https://api.lolhuman.xyz/feature/random-image/bonk -> HTTPError 429",
+    "https://api.lolhuman.xyz/feature/random-image/smile-random-sfw-smile -> HTTPError 429",
+    "https://api.lolhuman.xyz/feature/random-image/wave -> HTTPError 429"
    ]
   },
   "gen": {
    "pages": 150,
-   "errors": 0,
+   "errors": 3,
    "endpoints": 755,
    "contoh": [
     "/api/ai/acloud",
@@ -29,7 +29,11 @@
     "/api/ai/ai4chat",
     "/api/ai/aibaby"
    ],
-   "err_contoh": []
+   "err_contoh": [
+    "https://api.gencipta.com/cdn-cgi/l/email-protection -> HTTPError 404",
+    "https://api.gencipta.com/id/status -> HTTPError 404",
+    "https://api.gencipta.com/_next/static/chunks/${a} -> HTTPError 404"
+   ]
   },
   "fgsi": {
    "pages": 0,
@@ -42,7 +46,7 @@
    "dipakai": "data lama (0)"
   },
   "nex": {
-   "pages": 23,
+   "pages": 21,
    "errors": 1,
    "endpoints": 361,
    "contoh": [
@@ -79,8 +83,8 @@
    "dipakai": "data lama (390)"
   },
   "cld": {
-   "pages": 45,
-   "errors": 2,
+   "pages": 47,
+   "errors": 16,
    "endpoints": 4,
    "contoh": [
     "/chat",
@@ -89,8 +93,9 @@
     "/plugin-ai"
    ],
    "err_contoh": [
+    "https://api-cloud.my.id/$2 -> HTTPError 404",
     "https://api-cloud.my.id/a/${esc(src)} -> HTTPError 404",
-    "https://api-cloud.my.id/$2 -> HTTPError 404"
+    "https://api-cloud.my.id/anime/${c.poster} -> HTTPError 404"
    ],
    "sample": [
     "https://api-cloud.my.id/wrapped",
