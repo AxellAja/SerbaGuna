@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-24 09:38 UTC",
+ "updated": "2026-12-25 09:41 UTC",
  "providers": {
   "lol": {
-   "pages": 81,
-   "errors": 549,
+   "pages": 86,
+   "errors": 550,
    "endpoints": 555,
    "contoh": [
     "/api/agedetect",
@@ -13,14 +13,14 @@
     "/api/badboy"
    ],
    "err_contoh": [
-    "https://api.lolhuman.xyz/feature/random-image/bonk -> HTTPError 429",
-    "https://api.lolhuman.xyz/feature/random-image/smile-random-sfw-smile -> HTTPError 429",
-    "https://api.lolhuman.xyz/feature/random-image/wave -> HTTPError 429"
+    "https://api.lolhuman.xyz/cdn-cgi/l/email-protection -> HTTPError 404",
+    "https://api.lolhuman.xyz/feature/textprome/harry-potter -> HTTPError 429",
+    "https://api.lolhuman.xyz/feature/textprome/cloud -> HTTPError 429"
    ]
   },
   "gen": {
    "pages": 150,
-   "errors": 3,
+   "errors": 2,
    "endpoints": 755,
    "contoh": [
     "/api/ai/acloud",
@@ -31,8 +31,7 @@
    ],
    "err_contoh": [
     "https://api.gencipta.com/cdn-cgi/l/email-protection -> HTTPError 404",
-    "https://api.gencipta.com/id/status -> HTTPError 404",
-    "https://api.gencipta.com/_next/static/chunks/${a} -> HTTPError 404"
+    "https://api.gencipta.com/id/status -> HTTPError 404"
    ]
   },
   "fgsi": {
@@ -46,19 +45,14 @@
    "dipakai": "data lama (0)"
   },
   "nex": {
-   "pages": 21,
+   "pages": 0,
    "errors": 1,
-   "endpoints": 361,
-   "contoh": [
-    "/ai/Natalie",
-    "/ai/alisia",
-    "/ai/andisearch",
-    "/ai/bypass",
-    "/ai/chatgpt"
-   ],
+   "endpoints": 0,
+   "contoh": [],
    "err_contoh": [
-    "https://api.nexray.eu.cc/introduction -> HTTPError 404"
-   ]
+    "https://api.nexray.eu.cc/category -> URLError "
+   ],
+   "dipakai": "data lama (361)"
   },
   "neo": {
    "pages": 31,
@@ -95,11 +89,11 @@
    "err_contoh": [
     "https://api-cloud.my.id/$2 -> HTTPError 404",
     "https://api-cloud.my.id/a/${esc(src)} -> HTTPError 404",
-    "https://api-cloud.my.id/anime/${c.poster} -> HTTPError 404"
+    "https://api-cloud.my.id/anime/${api.detailPath(a.slug,a.source||api.getSource())} -> HTTPError 404"
    ],
    "sample": [
-    "https://api-cloud.my.id/wrapped",
-    "Search', 30]], eps: [['Gemini Chat', 'AI', 230], ['Claude Haiku', 'AI', 150], ['Gemini Vision', 'AI', 30], ['Brat Maker', 'Maker', 60], ['Web Search', 'Search', 30]], pd: [40, 120, 90, 0, 150, 180, 40], rank: 2 },\n    dl:    { n: 'Bima', cats: [['Downloader', 260], ['Tools', 40], ['Stalker', 12]], eps: [['Terabox Downloader', 'Downloader', 150], ['TikTok Posts', 'Downloader', 70], ['Media DL', 'Downloader', 40], ['CDN Upload', 'Tools', 40], ['IG Stalk', 'Stalker', 12]], pd: [0, 0, 80, 120, 0, 60, 52], rank: 5 },\n    maker: { n: 'Sari', cats: [['Maker', 90], ['Canvas', 40], ['Premium', 5]], eps: [['Quote Card', 'Maker', 50], ['IQC Reply', 'Maker', 40], ['Fake Channel', 'Canvas', 40], ['Brat C"
+    "https://api-cloud.my.id/feedback",
+    "  <button data-type=\"question\" onclick=\"setType('question')\">Pertanyaan</button>\n      <button data-type=\"other\" onclick=\"setType('other')\">Lainnya</button>\n    </div>\n\n    <div class=\"fb-card\">\n      <div class=\"fld\" id=\"endpointField\">\n        <label>Endpoint terkait<span class=\"star\">*</span></label>\n        <input id=\"fbEndpoint\" placeholder=\"/tiktok/downloader\">\n      </div>\n\n      <div class=\"fld\">\n        <label>Subject<span class=\"star\">*</span></label>\n        <input id=\"fbSubject\" maxlength=\"120\" placeholder=\"Ringkasan singkat masukanmu\">\n      </div>\n\n      <div class=\"fld\">\n        <label id=\"messageLabel\">Pesan tambahan (opsional)</label>\n        <textarea id=\"fbMessage\" rows=\"5"
    ]
   },
   "faa": {
