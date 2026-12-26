@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-25 09:41 UTC",
+ "updated": "2026-12-26 09:15 UTC",
  "providers": {
   "lol": {
-   "pages": 86,
-   "errors": 550,
+   "pages": 81,
+   "errors": 549,
    "endpoints": 555,
    "contoh": [
     "/api/agedetect",
@@ -13,9 +13,9 @@
     "/api/badboy"
    ],
    "err_contoh": [
-    "https://api.lolhuman.xyz/cdn-cgi/l/email-protection -> HTTPError 404",
-    "https://api.lolhuman.xyz/feature/textprome/harry-potter -> HTTPError 429",
-    "https://api.lolhuman.xyz/feature/textprome/cloud -> HTTPError 429"
+    "https://api.lolhuman.xyz/feature/entertainment/tebak-unsur-kimia -> HTTPError 429",
+    "https://api.lolhuman.xyz/feature/entertainment/tebak-bendera -> HTTPError 429",
+    "https://api.lolhuman.xyz/feature/entertainment/generate-nama-ninja -> HTTPError 429"
    ]
   },
   "gen": {
@@ -45,12 +45,14 @@
    "dipakai": "data lama (0)"
   },
   "nex": {
-   "pages": 0,
-   "errors": 1,
+   "pages": 1,
+   "errors": 20,
    "endpoints": 0,
    "contoh": [],
    "err_contoh": [
-    "https://api.nexray.eu.cc/category -> URLError "
+    "https://api.nexray.eu.cc/category/payment -> HTTPError 502",
+    "https://api.nexray.eu.cc/category/canvas -> HTTPError 502",
+    "https://api.nexray.eu.cc/category/games -> HTTPError 502"
    ],
    "dipakai": "data lama (361)"
   },
@@ -77,7 +79,7 @@
    "dipakai": "data lama (390)"
   },
   "cld": {
-   "pages": 47,
+   "pages": 48,
    "errors": 16,
    "endpoints": 4,
    "contoh": [
@@ -89,7 +91,7 @@
    "err_contoh": [
     "https://api-cloud.my.id/$2 -> HTTPError 404",
     "https://api-cloud.my.id/a/${esc(src)} -> HTTPError 404",
-    "https://api-cloud.my.id/anime/${api.detailPath(a.slug,a.source||api.getSource())} -> HTTPError 404"
+    "https://api-cloud.my.id/js/main.js?v=1798610000 -> HTTPError 404"
    ],
    "sample": [
     "https://api-cloud.my.id/feedback",
