@@ -1,4 +1,4 @@
-# API Serba Guna 95
+# OezyLabs
 
 Web app bergaya Windows 95 untuk mencoba banyak REST API dalam satu tempat. Situs statis (HTML + JS), tanpa server.
 
@@ -26,3 +26,7 @@ Biasanya server API memblokir akses langsung dari browser (CORS). Isi Proxy CORS
 ## Tampilan
 - Layar lebar (>= 900px) memakai tampilan desktop berjendela (`desktop.css`, `desktop.js`). Layar HP memakai tampilan satu kolom.
 - Situs ini statis, jadi bisa dideploy ke GitHub Pages maupun Vercel tanpa build.
+
+## Aset pihak ketiga
+- [98.css](https://github.com/jdan/98.css) (MIT), lihat `vendor/98/LICENSE`.
+- Font dari Windows 95 UI Kit oleh Themesberg (MIT), lihat `vendor/w95/LICENSE`.

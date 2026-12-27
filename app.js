@@ -275,7 +275,7 @@ function addEp(){
   },'Tambah');
 }
 
-function about(){dlg('Tentang','<p>API Serba Guna 95: satu tempat untuk mencoba banyak REST API. ApiKey tersimpan hanya di browser kamu. Endpoint baru bisa ditambah lewat ➕ atau file catalog.js.</p>',null)}
+function about(){dlg('Tentang','<p>OezyLabs: satu tempat untuk mencoba banyak REST API. ApiKey tersimpan hanya di browser kamu. Endpoint baru bisa ditambah lewat ➕ atau file catalog.js.</p>',null)}
 
 $('#bs').onclick=settings;$('#ba').onclick=addEp;$('#st').onclick=about;let st;$('#s').oninput=()=>{clearTimeout(st);st=setTimeout(renderList,120)};
 $('#list').onclick=e=>{const t=e.target.closest('.it');if(t)show(+t.dataset.i)};
