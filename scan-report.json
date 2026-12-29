@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 10:37 UTC",
+ "updated": "2026-12-29 10:15 UTC",
  "providers": {
   "lol": {
    "pages": 81,
@@ -13,14 +13,14 @@
     "/api/badboy"
    ],
    "err_contoh": [
-    "https://api.lolhuman.xyz/feature/entertainment/simsimi -> HTTPError 429",
-    "https://api.lolhuman.xyz/feature/entertainment/tebak-kabupaten -> HTTPError 429",
-    "https://api.lolhuman.xyz/feature/entertainment/siapakah-aku -> HTTPError 429"
+    "https://api.lolhuman.xyz/feature/photooxy/cup-2 -> HTTPError 429",
+    "https://api.lolhuman.xyz/feature/photooxy/cup -> HTTPError 429",
+    "https://api.lolhuman.xyz/feature/islami/jadwal-sholat -> HTTPError 429"
    ]
   },
   "gen": {
    "pages": 150,
-   "errors": 1,
+   "errors": 4,
    "endpoints": 755,
    "contoh": [
     "/api/ai/acloud",
@@ -30,7 +30,9 @@
     "/api/ai/aibaby"
    ],
    "err_contoh": [
-    "https://api.gencipta.com/cdn-cgi/l/email-protection -> HTTPError 404"
+    "https://api.gencipta.com/cdn-cgi/l/email-protection -> HTTPError 404",
+    "https://api.gencipta.com/id/status -> HTTPError 404",
+    "https://api.gencipta.com/_next/static/chunks/${t} -> HTTPError 404"
    ]
   },
   "fgsi": {
@@ -91,9 +93,9 @@
     "/plugin-ai"
    ],
    "err_contoh": [
-    "https://api-cloud.my.id/a/${esc(src)} -> HTTPError 404",
     "https://api-cloud.my.id/$2 -> HTTPError 404",
-    "https://api-cloud.my.id/search/${encodeURIComponent(a.title)} -> HTTPError 404"
+    "https://api-cloud.my.id/a/${esc(src)} -> HTTPError 404",
+    "https://api-cloud.my.id/js/ui.js?v=1798620000 -> HTTPError 404"
    ],
    "sample": [
     "https://api-cloud.my.id/wrapped",
