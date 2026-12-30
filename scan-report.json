@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 10:15 UTC",
+ "updated": "2026-12-30 10:06 UTC",
  "providers": {
   "lol": {
    "pages": 81,
@@ -13,14 +13,14 @@
     "/api/badboy"
    ],
    "err_contoh": [
-    "https://api.lolhuman.xyz/feature/photooxy/cup-2 -> HTTPError 429",
-    "https://api.lolhuman.xyz/feature/photooxy/cup -> HTTPError 429",
-    "https://api.lolhuman.xyz/feature/islami/jadwal-sholat -> HTTPError 429"
+    "https://api.lolhuman.xyz/feature/anime-manga/manga-search -> HTTPError 429",
+    "https://api.lolhuman.xyz/feature/anime-manga/otakudesu -> HTTPError 429",
+    "https://api.lolhuman.xyz/feature/anime-manga/character-search -> HTTPError 429"
    ]
   },
   "gen": {
    "pages": 150,
-   "errors": 4,
+   "errors": 3,
    "endpoints": 755,
    "contoh": [
     "/api/ai/acloud",
@@ -30,9 +30,9 @@
     "/api/ai/aibaby"
    ],
    "err_contoh": [
-    "https://api.gencipta.com/cdn-cgi/l/email-protection -> HTTPError 404",
-    "https://api.gencipta.com/id/status -> HTTPError 404",
-    "https://api.gencipta.com/_next/static/chunks/${t} -> HTTPError 404"
+    "https://api.gencipta.com/_next/static/chunks/${t} -> HTTPError 404",
+    "https://api.gencipta.com/_next/static/chunks/${e} -> HTTPError 404",
+    "https://api.gencipta.com/cdn-cgi/l/email-protection -> HTTPError 404"
    ]
   },
   "fgsi": {
@@ -46,19 +46,16 @@
    "dipakai": "data lama (0)"
   },
   "nex": {
-   "pages": 21,
-   "errors": 1,
-   "endpoints": 359,
-   "contoh": [
-    "/ai/Natalie",
-    "/ai/alisia",
-    "/ai/andisearch",
-    "/ai/bypass",
-    "/ai/chatgpt"
+   "pages": 150,
+   "errors": 0,
+   "endpoints": 0,
+   "contoh": [],
+   "err_contoh": [],
+   "sample": [
+    "https://api.nexray.eu.cc/category",
+    "\"key\":21},\"\\u002Fdownloader\\u002Fthreads\",\"Threads\",\"Download Threads content\",[1072],{\"name\":256,\"type\":17,\"required\":18,\"description\":19,\"example\":1073},\"https:\\u002F\\u002Fwww.threads.net\\u002F@xxx\\u002Fpost\\u002Fxxx\",{\"path\":1075,\"method\":10,\"name\":1076,\"category\":877,\"description\":1077,\"fields\":1078,\"active\":18,\"key\":21},\"\\u002Fdownloader\\u002Ftiktok\",\"TikTok\",\"Download video\\u002Ffoto dari TikTok\",[1079],{\"name\":256,\"type\":17,\"required\":18,\"description\":19,\"example\":1080},\"https:\\u002F\\u002Fvt.tiktok.com\\u002Fxxx\\u002F\",{\"path\":1082,\"method\":10,\"name\":1083,\"category\":877,\"description\":1084,\"fields\":1085,\"active\":18,\"key\":21},\"\\u002Fdownloader\\u002Ftwitter\",\"Twitter\",\"Download Twitter (X"
    ],
-   "err_contoh": [
-    "https://api.nexray.eu.cc/introduction -> HTTPError 404"
-   ]
+   "dipakai": "data lama (359)"
   },
   "neo": {
    "pages": 31,
@@ -83,7 +80,7 @@
    "dipakai": "data lama (390)"
   },
   "cld": {
-   "pages": 48,
+   "pages": 47,
    "errors": 16,
    "endpoints": 4,
    "contoh": [
@@ -93,9 +90,9 @@
     "/plugin-ai"
    ],
    "err_contoh": [
-    "https://api-cloud.my.id/$2 -> HTTPError 404",
     "https://api-cloud.my.id/a/${esc(src)} -> HTTPError 404",
-    "https://api-cloud.my.id/js/ui.js?v=1798620000 -> HTTPError 404"
+    "https://api-cloud.my.id/$2 -> HTTPError 404",
+    "https://api-cloud.my.id/search/${encodeURIComponent(a.title)} -> HTTPError 404"
    ],
    "sample": [
     "https://api-cloud.my.id/wrapped",
@@ -123,14 +120,12 @@
    "dipakai": "data lama (0)"
   },
   "vel": {
-   "pages": 150,
-   "errors": 0,
+   "pages": 0,
+   "errors": 1,
    "endpoints": 0,
    "contoh": [],
-   "err_contoh": [],
-   "sample": [
-    "https://velyn.hto.lol/dashboard/apis",
-    "konUp94uPwMR6SBLfEmor_rLJMMZrgn4ONCwpj7oyo\\\",\\n      \\\"type\\\": \\\"MP3\\\"\\n    }\\n  ]\\n}\"])</script><script>self.__next_f.push([1,\"d:Tf87,\"])</script><script>self.__next_f.push([1,\"{\\n  \\\"id\\\": 7503911686714183000,\\n  \\\"title\\\": \\\"kane gini di gabungin coi😋 collab w @fordan_ganzz915  #pequcpreset #fyp #presetalightmotion \\\",\\n  \\\"url\\\": \\\"https://www.tiktok.com/@pequc_presetz/video/7503911686714182918?_t=ZS-8wJznC7wfZN\\u0026_r=1\\\",\\n  \\\"created_at\\\": \\\"13 Mei 2025, 19:49\\\",\\n  \\\"stats\\\": {\\n    \\\"likeCount\\\": 6502,\\n    \\\"commentCount\\\": 95,\\n    \\\"shareCount\\\": 327,\\n    \\\"playCount\\\": \\\"64.6 K\\\",\\n    \\\"saveCount\\\": 1956\\n  },\\n  \\\"video\\\": {\\n    \\\"noWatermark\\\": \\\"https://v16m-default.tikto"
+   "err_contoh": [
+    "https://velyn.hto.lol/dashboard/apis -> HTTPError 522"
    ],
    "dipakai": "data lama (1)"
   }
