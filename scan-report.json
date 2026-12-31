@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 10:06 UTC",
+ "updated": "2026-12-31 09:58 UTC",
  "providers": {
   "lol": {
    "pages": 81,
@@ -13,14 +13,14 @@
     "/api/badboy"
    ],
    "err_contoh": [
-    "https://api.lolhuman.xyz/feature/anime-manga/manga-search -> HTTPError 429",
-    "https://api.lolhuman.xyz/feature/anime-manga/otakudesu -> HTTPError 429",
-    "https://api.lolhuman.xyz/feature/anime-manga/character-search -> HTTPError 429"
+    "https://api.lolhuman.xyz/feature/entertainment/cak-lontong -> HTTPError 429",
+    "https://api.lolhuman.xyz/feature/entertainment/besar-kecil -> HTTPError 429",
+    "https://api.lolhuman.xyz/auth/login?callbackUrl=/pricing -> HTTPError 429"
    ]
   },
   "gen": {
    "pages": 150,
-   "errors": 3,
+   "errors": 0,
    "endpoints": 755,
    "contoh": [
     "/api/ai/acloud",
@@ -29,11 +29,7 @@
     "/api/ai/ai4chat",
     "/api/ai/aibaby"
    ],
-   "err_contoh": [
-    "https://api.gencipta.com/_next/static/chunks/${t} -> HTTPError 404",
-    "https://api.gencipta.com/_next/static/chunks/${e} -> HTTPError 404",
-    "https://api.gencipta.com/cdn-cgi/l/email-protection -> HTTPError 404"
-   ]
+   "err_contoh": []
   },
   "fgsi": {
    "pages": 0,
@@ -80,7 +76,7 @@
    "dipakai": "data lama (390)"
   },
   "cld": {
-   "pages": 47,
+   "pages": 48,
    "errors": 16,
    "endpoints": 4,
    "contoh": [
@@ -92,7 +88,7 @@
    "err_contoh": [
     "https://api-cloud.my.id/a/${esc(src)} -> HTTPError 404",
     "https://api-cloud.my.id/$2 -> HTTPError 404",
-    "https://api-cloud.my.id/search/${encodeURIComponent(a.title)} -> HTTPError 404"
+    "https://api-cloud.my.id/manhwa/detail/${encodeURIComponent(a.slug)} -> HTTPError 404"
    ],
    "sample": [
     "https://api-cloud.my.id/wrapped",
