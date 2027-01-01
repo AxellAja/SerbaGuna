@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 09:58 UTC",
+ "updated": "2027-01-01 10:28 UTC",
  "providers": {
   "lol": {
    "pages": 81,
@@ -13,14 +13,14 @@
     "/api/badboy"
    ],
    "err_contoh": [
-    "https://api.lolhuman.xyz/feature/entertainment/cak-lontong -> HTTPError 429",
-    "https://api.lolhuman.xyz/feature/entertainment/besar-kecil -> HTTPError 429",
-    "https://api.lolhuman.xyz/auth/login?callbackUrl=/pricing -> HTTPError 429"
+    "https://api.lolhuman.xyz/feature/textprome/green-neon -> HTTPError 429",
+    "https://api.lolhuman.xyz/feature/textprome/road-warning -> HTTPError 429",
+    "https://api.lolhuman.xyz/feature/textprome/harry-potter -> HTTPError 429"
    ]
   },
   "gen": {
    "pages": 150,
-   "errors": 0,
+   "errors": 2,
    "endpoints": 755,
    "contoh": [
     "/api/ai/acloud",
@@ -29,7 +29,10 @@
     "/api/ai/ai4chat",
     "/api/ai/aibaby"
    ],
-   "err_contoh": []
+   "err_contoh": [
+    "https://api.gencipta.com/cdn-cgi/l/email-protection -> HTTPError 404",
+    "https://api.gencipta.com/id/status -> HTTPError 404"
+   ]
   },
   "fgsi": {
    "pages": 0,
@@ -49,7 +52,7 @@
    "err_contoh": [],
    "sample": [
     "https://api.nexray.eu.cc/category",
-    "\"key\":21},\"\\u002Fdownloader\\u002Fthreads\",\"Threads\",\"Download Threads content\",[1072],{\"name\":256,\"type\":17,\"required\":18,\"description\":19,\"example\":1073},\"https:\\u002F\\u002Fwww.threads.net\\u002F@xxx\\u002Fpost\\u002Fxxx\",{\"path\":1075,\"method\":10,\"name\":1076,\"category\":877,\"description\":1077,\"fields\":1078,\"active\":18,\"key\":21},\"\\u002Fdownloader\\u002Ftiktok\",\"TikTok\",\"Download video\\u002Ffoto dari TikTok\",[1079],{\"name\":256,\"type\":17,\"required\":18,\"description\":19,\"example\":1080},\"https:\\u002F\\u002Fvt.tiktok.com\\u002Fxxx\\u002F\",{\"path\":1082,\"method\":10,\"name\":1083,\"category\":877,\"description\":1084,\"fields\":1085,\"active\":18,\"key\":21},\"\\u002Fdownloader\\u002Ftwitter\",\"Twitter\",\"Download Twitter (X"
+    "6},\"\\u002Fdownloader\\u002Fspotifyplay\",\"Spotify Play\",{\"path\":486,\"method\":84,\"name\":487,\"category\":412,\"active\":16},\"\\u002Fdownloader\\u002Fterabox\",\"Terabox\",{\"path\":489,\"method\":84,\"name\":490,\"category\":412,\"active\":16},\"\\u002Fdownloader\\u002Fthreads\",\"Threads\",{\"path\":492,\"method\":84,\"name\":493,\"category\":412,\"active\":16},\"\\u002Fdownloader\\u002Ftiktok\",\"TikTok\",{\"path\":495,\"method\":84,\"name\":496,\"category\":412,\"active\":16},\"\\u002Fdownloader\\u002Ftwitter\",\"Twitter\",{\"path\":498,\"method\":84,\"name\":499,\"category\":412,\"active\":16},\"\\u002Fdownloader\\u002Fv1\\u002Finstagram\",\"Instagram v1\",{\"path\":501,\"method\":84,\"name\":502,\"category\":412,\"active\":503},\"\\u002Fdownloader\\u002Fv1\\u002Fytmp4\",\"YouTu"
    ],
    "dipakai": "data lama (359)"
   },
@@ -64,11 +67,14 @@
    "dipakai": "data lama (0)"
   },
   "ana": {
-   "pages": 11,
-   "errors": 0,
+   "pages": 9,
+   "errors": 2,
    "endpoints": 0,
    "contoh": [],
-   "err_contoh": [],
+   "err_contoh": [
+    "https://anabot.my.id/_next/static/64dkXkkGp88l9BzmpdVMv/_ssgManifest.js -> HTTPError 400",
+    "https://anabot.my.id/_next/static/64dkXkkGp88l9BzmpdVMv/_buildManifest.js -> HTTPError 400"
+   ],
    "sample": [
     "https://anabot.my.id/docs",
     " for a Bible verse or topic.\"},{\"name\":\"apikey\",\"type\":\"text\",\"required\":true,\"default\":\"freeApikey\",\"description\":\"\\nAPI key for authentication.\"}]},{\"id\":\"aio\",\"name\":\"All In One Downloader\",\"category\":\"Downloader\",\"method\":\"GET\",\"path\":\"/api/download/aio\",\"params\":[{\"name\":\"url\",\"type\":\"text\",\"required\":true,\"placeholder\":\"Example: URL Spotify, TikTok, IG, etc.\",\"default\":\"\",\"description\":\"\\nThe URL of the media content to download.\"},{\"name\":\"apikey\",\"type\":\"text\",\"required\":true,\"default\":\"freeApikey\",\"description\":\"\\nAPI key for authentication.\"}]},{\"id\":\"andisearch\",\"name\":\"Andi\",\"category\":\"AI\",\"method\":\"GET\",\"path\":\"/api/ai/andisearch\",\"params\":[{\"name\":\"prompt\",\"type\":\"text\",\"requi"
@@ -76,24 +82,14 @@
    "dipakai": "data lama (390)"
   },
   "cld": {
-   "pages": 48,
-   "errors": 16,
-   "endpoints": 4,
-   "contoh": [
-    "/chat",
-    "/feedback",
-    "/forgot",
-    "/plugin-ai"
-   ],
+   "pages": 0,
+   "errors": 1,
+   "endpoints": 0,
+   "contoh": [],
    "err_contoh": [
-    "https://api-cloud.my.id/a/${esc(src)} -> HTTPError 404",
-    "https://api-cloud.my.id/$2 -> HTTPError 404",
-    "https://api-cloud.my.id/manhwa/detail/${encodeURIComponent(a.slug)} -> HTTPError 404"
+    "https://api-cloud.my.id/ -> URLError "
    ],
-   "sample": [
-    "https://api-cloud.my.id/wrapped",
-    "Search', 30]], eps: [['Gemini Chat', 'AI', 230], ['Claude Haiku', 'AI', 150], ['Gemini Vision', 'AI', 30], ['Brat Maker', 'Maker', 60], ['Web Search', 'Search', 30]], pd: [40, 120, 90, 0, 150, 180, 40], rank: 2 },\n    dl:    { n: 'Bima', cats: [['Downloader', 260], ['Tools', 40], ['Stalker', 12]], eps: [['Terabox Downloader', 'Downloader', 150], ['TikTok Posts', 'Downloader', 70], ['Media DL', 'Downloader', 40], ['CDN Upload', 'Tools', 40], ['IG Stalk', 'Stalker', 12]], pd: [0, 0, 80, 120, 0, 60, 52], rank: 5 },\n    maker: { n: 'Sari', cats: [['Maker', 90], ['Canvas', 40], ['Premium', 5]], eps: [['Quote Card', 'Maker', 50], ['IQC Reply', 'Maker', 40], ['Fake Channel', 'Canvas', 40], ['Brat C"
-   ]
+   "dipakai": "data lama (4)"
   },
   "faa": {
    "pages": 0,
