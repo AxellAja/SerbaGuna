@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 10:28 UTC",
+ "updated": "2027-01-02 09:45 UTC",
  "providers": {
   "lol": {
    "pages": 81,
@@ -13,14 +13,14 @@
     "/api/badboy"
    ],
    "err_contoh": [
-    "https://api.lolhuman.xyz/feature/textprome/green-neon -> HTTPError 429",
-    "https://api.lolhuman.xyz/feature/textprome/road-warning -> HTTPError 429",
-    "https://api.lolhuman.xyz/feature/textprome/harry-potter -> HTTPError 429"
+    "https://api.lolhuman.xyz/feature/image-processing/filter-1977 -> HTTPError 429",
+    "https://api.lolhuman.xyz/feature/image-processing/cartoon -> HTTPError 429",
+    "https://api.lolhuman.xyz/feature/education/wikipedia-2 -> HTTPError 429"
    ]
   },
   "gen": {
    "pages": 150,
-   "errors": 2,
+   "errors": 0,
    "endpoints": 755,
    "contoh": [
     "/api/ai/acloud",
@@ -29,10 +29,7 @@
     "/api/ai/ai4chat",
     "/api/ai/aibaby"
    ],
-   "err_contoh": [
-    "https://api.gencipta.com/cdn-cgi/l/email-protection -> HTTPError 404",
-    "https://api.gencipta.com/id/status -> HTTPError 404"
-   ]
+   "err_contoh": []
   },
   "fgsi": {
    "pages": 0,
@@ -52,7 +49,7 @@
    "err_contoh": [],
    "sample": [
     "https://api.nexray.eu.cc/category",
-    "6},\"\\u002Fdownloader\\u002Fspotifyplay\",\"Spotify Play\",{\"path\":486,\"method\":84,\"name\":487,\"category\":412,\"active\":16},\"\\u002Fdownloader\\u002Fterabox\",\"Terabox\",{\"path\":489,\"method\":84,\"name\":490,\"category\":412,\"active\":16},\"\\u002Fdownloader\\u002Fthreads\",\"Threads\",{\"path\":492,\"method\":84,\"name\":493,\"category\":412,\"active\":16},\"\\u002Fdownloader\\u002Ftiktok\",\"TikTok\",{\"path\":495,\"method\":84,\"name\":496,\"category\":412,\"active\":16},\"\\u002Fdownloader\\u002Ftwitter\",\"Twitter\",{\"path\":498,\"method\":84,\"name\":499,\"category\":412,\"active\":16},\"\\u002Fdownloader\\u002Fv1\\u002Finstagram\",\"Instagram v1\",{\"path\":501,\"method\":84,\"name\":502,\"category\":412,\"active\":503},\"\\u002Fdownloader\\u002Fv1\\u002Fytmp4\",\"YouTu"
+    "6},\"\\u002Fdownloader\\u002Fspotifyplay\",\"Spotify Play\",{\"path\":487,\"method\":84,\"name\":488,\"category\":412,\"active\":16},\"\\u002Fdownloader\\u002Fterabox\",\"Terabox\",{\"path\":490,\"method\":84,\"name\":491,\"category\":412,\"active\":16},\"\\u002Fdownloader\\u002Fthreads\",\"Threads\",{\"path\":493,\"method\":84,\"name\":494,\"category\":412,\"active\":16},\"\\u002Fdownloader\\u002Ftiktok\",\"TikTok\",{\"path\":496,\"method\":84,\"name\":497,\"category\":412,\"active\":16},\"\\u002Fdownloader\\u002Ftwitter\",\"Twitter\",{\"path\":499,\"method\":84,\"name\":500,\"category\":412,\"active\":16},\"\\u002Fdownloader\\u002Fv1\\u002Finstagram\",\"Instagram v1\",{\"path\":502,\"method\":84,\"name\":503,\"category\":412,\"active\":458},\"\\u002Fdownloader\\u002Fv1\\u002Fytmp4\",\"YouTu"
    ],
    "dipakai": "data lama (359)"
   },
@@ -67,14 +64,11 @@
    "dipakai": "data lama (0)"
   },
   "ana": {
-   "pages": 9,
-   "errors": 2,
+   "pages": 11,
+   "errors": 0,
    "endpoints": 0,
    "contoh": [],
-   "err_contoh": [
-    "https://anabot.my.id/_next/static/64dkXkkGp88l9BzmpdVMv/_ssgManifest.js -> HTTPError 400",
-    "https://anabot.my.id/_next/static/64dkXkkGp88l9BzmpdVMv/_buildManifest.js -> HTTPError 400"
-   ],
+   "err_contoh": [],
    "sample": [
     "https://anabot.my.id/docs",
     " for a Bible verse or topic.\"},{\"name\":\"apikey\",\"type\":\"text\",\"required\":true,\"default\":\"freeApikey\",\"description\":\"\\nAPI key for authentication.\"}]},{\"id\":\"aio\",\"name\":\"All In One Downloader\",\"category\":\"Downloader\",\"method\":\"GET\",\"path\":\"/api/download/aio\",\"params\":[{\"name\":\"url\",\"type\":\"text\",\"required\":true,\"placeholder\":\"Example: URL Spotify, TikTok, IG, etc.\",\"default\":\"\",\"description\":\"\\nThe URL of the media content to download.\"},{\"name\":\"apikey\",\"type\":\"text\",\"required\":true,\"default\":\"freeApikey\",\"description\":\"\\nAPI key for authentication.\"}]},{\"id\":\"andisearch\",\"name\":\"Andi\",\"category\":\"AI\",\"method\":\"GET\",\"path\":\"/api/ai/andisearch\",\"params\":[{\"name\":\"prompt\",\"type\":\"text\",\"requi"
@@ -82,14 +76,24 @@
    "dipakai": "data lama (390)"
   },
   "cld": {
-   "pages": 0,
-   "errors": 1,
-   "endpoints": 0,
-   "contoh": [],
-   "err_contoh": [
-    "https://api-cloud.my.id/ -> URLError "
+   "pages": 52,
+   "errors": 16,
+   "endpoints": 4,
+   "contoh": [
+    "/chat",
+    "/feedback",
+    "/forgot",
+    "/plugin-ai"
    ],
-   "dipakai": "data lama (4)"
+   "err_contoh": [
+    "https://api-cloud.my.id/$2 -> HTTPError 404",
+    "https://api-cloud.my.id/a/${esc(src)} -> HTTPError 404",
+    "https://api-cloud.my.id/js/nav.js?v=1798620000 -> HTTPError 404"
+   ],
+   "sample": [
+    "https://api-cloud.my.id/wrapped",
+    "Search', 30]], eps: [['Gemini Chat', 'AI', 230], ['Claude Haiku', 'AI', 150], ['Gemini Vision', 'AI', 30], ['Brat Maker', 'Maker', 60], ['Web Search', 'Search', 30]], pd: [40, 120, 90, 0, 150, 180, 40], rank: 2 },\n    dl:    { n: 'Bima', cats: [['Downloader', 260], ['Tools', 40], ['Stalker', 12]], eps: [['Terabox Downloader', 'Downloader', 150], ['TikTok Posts', 'Downloader', 70], ['Media DL', 'Downloader', 40], ['CDN Upload', 'Tools', 40], ['IG Stalk', 'Stalker', 12]], pd: [0, 0, 80, 120, 0, 60, 52], rank: 5 },\n    maker: { n: 'Sari', cats: [['Maker', 90], ['Canvas', 40], ['Premium', 5]], eps: [['Quote Card', 'Maker', 50], ['IQC Reply', 'Maker', 40], ['Fake Channel', 'Canvas', 40], ['Brat C"
+   ]
   },
   "faa": {
    "pages": 0,
@@ -112,12 +116,14 @@
    "dipakai": "data lama (0)"
   },
   "vel": {
-   "pages": 0,
-   "errors": 1,
+   "pages": 150,
+   "errors": 0,
    "endpoints": 0,
    "contoh": [],
-   "err_contoh": [
-    "https://velyn.hto.lol/dashboard/apis -> HTTPError 522"
+   "err_contoh": [],
+   "sample": [
+    "https://velyn.hto.lol/dashboard/apis",
+    "konUp94uPwMR6SBLfEmor_rLJMMZrgn4ONCwpj7oyo\\\",\\n      \\\"type\\\": \\\"MP3\\\"\\n    }\\n  ]\\n}\"])</script><script>self.__next_f.push([1,\"d:Tf87,\"])</script><script>self.__next_f.push([1,\"{\\n  \\\"id\\\": 7503911686714183000,\\n  \\\"title\\\": \\\"kane gini di gabungin coi😋 collab w @fordan_ganzz915  #pequcpreset #fyp #presetalightmotion \\\",\\n  \\\"url\\\": \\\"https://www.tiktok.com/@pequc_presetz/video/7503911686714182918?_t=ZS-8wJznC7wfZN\\u0026_r=1\\\",\\n  \\\"created_at\\\": \\\"13 Mei 2025, 19:49\\\",\\n  \\\"stats\\\": {\\n    \\\"likeCount\\\": 6502,\\n    \\\"commentCount\\\": 95,\\n    \\\"shareCount\\\": 327,\\n    \\\"playCount\\\": \\\"64.6 K\\\",\\n    \\\"saveCount\\\": 1956\\n  },\\n  \\\"video\\\": {\\n    \\\"noWatermark\\\": \\\"https://v16m-default.tikto"
    ],
    "dipakai": "data lama (1)"
   }
